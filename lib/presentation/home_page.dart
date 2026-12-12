@@ -372,7 +372,8 @@ class _LearningHomePageState extends State<LearningHomePage> {
         ],
       ),
     );
-  }}
+  }
+}
 
 class _Pill extends StatelessWidget {
   const _Pill({required this.icon, required this.label});
