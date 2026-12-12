@@ -35,7 +35,8 @@ class _ActivityPageState extends State<ActivityPage> {
   }
   Future<void> _speakQuestion() {
     final choices = _question.choices.asMap().entries.map((entry) => 'Choix ${entry.key + 1} : ${entry.value}.').join(' ');
-    return _speakText('${_question.prompt} $choices');
+    final story = _questionIndex == 0 ? '${_question.story ?? ''} ' : '';
+    return _speakText('$story${_question.prompt} $choices');
   }
 
   Future<void> _answer(int index) async {
@@ -85,7 +86,7 @@ class _ActivityPageState extends State<ActivityPage> {
         const SizedBox(height: 8), Text('Question ' + (_questionIndex + 1).toString() + ' sur ' + widget.activity.questions.length.toString(), textAlign: TextAlign.center),
         const SizedBox(height: 8),
         Expanded(child: SingleChildScrollView(child: Column(children: [
-          LearningIllustration(name: _question.illustration),
+          if (_question.story != null) ...[\n            Container(margin: const EdgeInsets.only(bottom: 12), padding: const EdgeInsets.all(16), decoration: BoxDecoration(color: const Color(0xFFEAF5E9), borderRadius: BorderRadius.circular(20)), child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [const Icon(Icons.auto_stories_rounded, color: Color(0xFF287C72), size: 26), const SizedBox(width: 10), Expanded(child: Text(_question.story!, style: const TextStyle(fontSize: 15, height: 1.5, fontWeight: FontWeight.w600)))])),\n          ],\n          LearningIllustration(name: _question.illustration),
           const SizedBox(height: 12),
           Text(_question.prompt, textAlign: TextAlign.center, style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
           const SizedBox(height: 18),
