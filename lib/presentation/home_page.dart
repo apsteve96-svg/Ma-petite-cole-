@@ -5,6 +5,7 @@ import '../data/progress_repository.dart';
 import '../domain/catalog/activity_catalog.dart';
 import '../domain/models/learning_activity.dart';
 import 'activity_page.dart';
+import 'tracing_page.dart';
 
 class LearningHomePage extends StatefulWidget {
   const LearningHomePage({super.key});
@@ -175,6 +176,46 @@ class _LearningHomePageState extends State<LearningHomePage> {
                       ),
                     ),
                     const SizedBox(height: 14),
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 14),
+                      child: Material(
+                        color: const Color(0xFFE8F3FF),
+                        borderRadius: BorderRadius.circular(22),
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(22),
+                          onTap: () => Navigator.push(
+                            context,
+                            MaterialPageRoute(builder: (_) => const TracingPage()),
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.all(17),
+                            child: Row(children: [
+                              Container(
+                                width: 54,
+                                height: 54,
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(17),
+                                ),
+                                child: const Icon(Icons.gesture_rounded, color: Color(0xFF287C72), size: 31),
+                              ),
+                              const SizedBox(width: 13),
+                              const Expanded(child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text('ATELIER DE GRAPHISME', style: TextStyle(fontSize: 10, fontWeight: FontWeight.w900, color: Color(0xFF287C72), letterSpacing: .7)),
+                                  SizedBox(height: 4),
+                                  Text('Je trace avec mon doigt', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800)),
+                                  SizedBox(height: 3),
+                                  Text('Traits, vagues, zigzags, lettres et chiffres', style: TextStyle(fontSize: 11, color: Color(0xFF68736E))),
+                                ],
+                              )),
+                              const Icon(Icons.chevron_right_rounded),
+                            ]),
+                          ),
+                        ),
+                      ),
+                    ),
                     ...ActivityCatalog.activities.map(
                       (activity) => Padding(
                         padding: const EdgeInsets.only(bottom: 12),
