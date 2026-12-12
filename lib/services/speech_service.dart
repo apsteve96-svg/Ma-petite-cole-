@@ -1,10 +1,8 @@
 import 'package:flutter_tts/flutter_tts.dart';
 
 class SpeechService {
-  SpeechService() : _configuration = _configure();
-
-  final FlutterTts _tts = FlutterTts();
-  final Future<void> _configuration;
+  late final FlutterTts _tts = FlutterTts();
+  late final Future<void> _configuration = _configure();
 
   Future<void> _configure() async {
     await _tts.setLanguage('fr-FR');
