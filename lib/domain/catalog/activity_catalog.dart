@@ -86,11 +86,11 @@ class ActivityCatalog {
 
     LearningActivity(id:'pre-reading-01', title:'Je me prépare à lire', subtitle:'Observer les images et écouter les mots', domain:'Langage et prélecture', emoji:'📖', colorValue:0xFFE1F3F1, questions:[
       ActivityQuestion(prompt:'Que regarde-t-on pour découvrir une histoire ?', illustration:'book', choices:['Un livre','Une chaussure','Une assiette'], correctIndex:0, choiceIllustrations:['book','shoe','plate'], explanation:'Dans un livre, on regarde les images et on écoute ou lit les mots.'),
-      ActivityQuestion(prompt:'Quel mot commence par le même son que « maman » ?', illustration:'letter', choices:['Moto','Soleil','Lapin'], correctIndex:0, choiceIllustrations:['motorbike','sun','rabbit'], explanation:'Maman et moto commencent toutes les deux par le son M.'),
+      ActivityQuestion(prompt:'Quel mot commence par le même son que « maman » ?', illustration:'letter-m', choices:['Moto','Soleil','Lapin'], correctIndex:0, choiceIllustrations:['motorbike','sun','rabbit'], explanation:'Maman et moto commencent toutes les deux par le son M.'),
       ActivityQuestion(prompt:'Quand une personne lit une histoire, que fait-on ?', illustration:'book', choices:['On écoute attentivement','On crie très fort','On ferme le livre'], correctIndex:0, choiceIllustrations:['book','shout','closed-book'], explanation:'On écoute calmement et on regarde les images.'),
     ]),
     LearningActivity(id:'syllables-01', title:'Je joue avec les syllabes', subtitle:'Frapper les syllabes des mots', domain:'Langage', emoji:'👏', colorValue:0xFFFFEEDB, questions:[
-      ActivityQuestion(prompt:'Écoute « ma-man ». Combien de syllabes entends-tu ?', illustration:'letter', choices:['1','2','3'], correctIndex:1, choiceIllustrations:['count-one','count-two','count-three'], explanation:'Ma-man : deux syllabes. Frappe doucement dans tes mains : ma, man.'),
+      ActivityQuestion(prompt:'Écoute « ma-man ». Combien de syllabes entends-tu ?', illustration:'letter-m', choices:['1','2','3'], correctIndex:1, choiceIllustrations:['count-one','count-two','count-three'], explanation:'Ma-man : deux syllabes. Frappe doucement dans tes mains : ma, man.'),
       ActivityQuestion(prompt:'Dans « ba-na-ne », combien de syllabes ?', illustration:'banana', choices:['2','3','4'], correctIndex:1, choiceIllustrations:['count-two','count-three','count-four'], explanation:'Ba-na-ne : trois syllabes. Très bien !'),
       ActivityQuestion(prompt:'Dans « chat », combien de syllabes entends-tu ?', illustration:'cat', choices:['1','2','3'], correctIndex:0, choiceIllustrations:['count-one','count-two','count-three'], explanation:'Chat : une seule syllabe.'),
     ]),
@@ -112,7 +112,7 @@ class ActivityCatalog {
 
     LearningActivity(id:'alphabet-03', title:'Les lettres et les voyelles', subtitle:'Reconnaître A, E, I, O, U et les premières lettres', domain:'Langage et alphabet', emoji:'🔡', colorValue:0xFFE8E8FF, questions:[
       ActivityQuestion(prompt:'Quelle lettre entend-on au début de « avion » ?', illustration:'letter-a', choices:['A','O','U'], correctIndex:0, choiceIllustrations:['letter-a','letter-c','letter-b'], explanation:'Avion commence par la lettre A. A comme avion !'),
-      ActivityQuestion(prompt:'Quelle lettre commence le mot « école » ?', illustration:'letter', choices:['E','A','I'], correctIndex:0, choiceIllustrations:['letter-e','letter-a','letter-i'], explanation:'École commence par la lettre E. Écoute bien le son du début.'),
+      ActivityQuestion(prompt:'Quelle lettre commence le mot « école » ?', illustration:'letter-e', choices:['E','A','I'], correctIndex:0, choiceIllustrations:['letter-e','letter-a','letter-i'], explanation:'École commence par la lettre E. Écoute bien le son du début.'),
       ActivityQuestion(prompt:'Quelle lettre vient après B dans l’alphabet ?', illustration:'letter-b', choices:['A','C','D'], correctIndex:1, choiceIllustrations:['letter-a','letter-c','letter-d'], explanation:'Après B, on trouve C. Répétons : A, B, C !'),
     ]),
     LearningActivity(id:'story-market-01', title:'Koffi va au marché', subtitle:'Une histoire sur les achats et les nombres', domain:'Histoires et compréhension', emoji:'🧺', colorValue:0xFFFFEEDB, questions:[
