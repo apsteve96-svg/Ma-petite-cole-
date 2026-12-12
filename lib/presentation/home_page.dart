@@ -347,7 +347,7 @@ class _LearningHomePageState extends State<LearningHomePage> {
   void _parentNotice(BuildContext context) {
     showDialog<void>(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (dialogContext) => AlertDialog(
         title: const Text('Espace parent de Lucia'),
         content: Column(
           mainAxisSize: MainAxisSize.min,
@@ -365,36 +365,14 @@ class _LearningHomePageState extends State<LearningHomePage> {
           ],
         ),
         actions: [
-          TextButton(
-            onPressed: () {
-              Navigator.pop(context);
-              _restoreBackup(context);
-            },
-            child: const Text('Restaurer'),
-          ),
-          TextButton(
-            onPressed: () {
-              Navigator.pop(context);
-              _showSources(context);
-            },
-            child: const Text('Sources'),
-          ),
-          TextButton(
-            onPressed: () {
-              Navigator.pop(context);
-              _exportBackup(context);
-            },
-            child: const Text('Exporter'),
-          ),
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Fermer'),
-          ),
+          TextButton(onPressed: () { Navigator.pop(dialogContext); _showSources(context); }, child: const Text('Sources')),
+          TextButton(onPressed: () { Navigator.pop(dialogContext); _restoreBackup(context); }, child: const Text('Restaurer')),
+          TextButton(onPressed: () { Navigator.pop(dialogContext); _exportBackup(context); }, child: const Text('Exporter')),
+          TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('Fermer')),
         ],
       ),
     );
-  }
-}
+  }}
 
 class _Pill extends StatelessWidget {
   const _Pill({required this.icon, required this.label});
