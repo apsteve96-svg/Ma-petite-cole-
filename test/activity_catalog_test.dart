@@ -40,6 +40,32 @@ void main() {
         }
       }
     });
+    test('every question illustration is bundled', () {
+      for (final activity in ActivityCatalog.activities) {
+        for (final question in activity.questions) {
+          final illustration = question.illustration;
+          if (illustration != null) {
+            expect(
+              LearningIllustration.hasIllustration(illustration),
+              isTrue,
+              reason: 'Missing question illustration: ${activity.id} — ${question.prompt} ($illustration)',
+            );
+          }
+        }
+      }
+    });
+    test('every answer choice has its own bundled illustration', () {
+      for (final activity in ActivityCatalog.activities) {
+        for (final question in activity.questions) {
+          expect(
+            question.choiceIllustrations,
+            isNotNull,
+            reason: 'Answer choices need illustrations: ${activity.id} — ${question.prompt}',
+          );
+          expect(question.choiceIllustrations!.length, question.choices.length, reason: question.prompt);
+        }
+      }
+    });
     test('finds activities by stable identifier', () {
       expect(ActivityCatalog.byId('colors-01')?.title, 'Les couleurs autour de moi');
     });
