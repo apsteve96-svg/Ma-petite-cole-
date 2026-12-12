@@ -111,22 +111,54 @@ class _TraceCanvasState extends State<_TraceCanvas> {
   void _start(DragStartDetails d, Size size) { setState(() { _points.clear(); _finished = false; _points.add(d.localPosition); }); }
   void _update(DragUpdateDetails d, Size size) { setState(() => _points.add(d.localPosition)); }
   void _end(DragEndDetails d, Size size) {
-    if (_points.length < 5) return;
+    if (_points.length < 3) return;
     final guide = _guidePath(size, widget.pattern);
-    final samples = <Offset>[];
+    final guideSamples = <Offset>[];
     for (final metric in guide.computeMetrics()) {
-      for (var i = 0; i <= 160; i++) {
-        final tangent = metric.getTangentForOffset(metric.length * i / 160);
-        if (tangent != null) samples.add(tangent.position);
+      final count = math.max(24, (metric.length / 5).ceil());
+      for (var i = 0; i <= count; i++) {
+        final tangent = metric.getTangentForOffset(metric.length * i / count);
+        if (tangent != null) guideSamples.add(tangent.position);
       }
     }
-    var near = 0;
-    for (final point in _points) {
-      final distance = samples.map((p) => (p - point).distance).reduce((a, b) => a < b ? a : b);
-      if (distance <= math.max(24, size.shortestSide * 0.09)) near++;
+    if (guideSamples.isEmpty) return;
+    final userPath = Path()..moveTo(_points.first.dx, _points.first.dy);
+    for (final point in _points.skip(1)) { userPath.lineTo(point.dx, point.dy); }
+    final userSamples = <Offset>[];
+    for (final metric in userPath.computeMetrics()) {
+      final count = math.max(24, (metric.length / 5).ceil());
+      for (var i = 0; i <= count; i++) {
+        final tangent = metric.getTangentForOffset(metric.length * i / count);
+        if (tangent != null) userSamples.add(tangent.position);
+      }
     }
-    _finished = true;
-    widget.onResult(near / _points.length);
+    if (userSamples.isEmpty) return;
+    // Evaluate guide coverage and drawing accuracy symmetrically. This avoids
+    // rejecting vertical, curved and multi-stroke paths because of touch sampling.
+    final tolerance = math.max(28.0, size.shortestSide * 0.12);
+    var coveredGuide = 0;
+    for (final target in guideSamples) {
+      var nearest = double.infinity;
+      for (final point in userSamples) {
+        final distance = (target - point).distance;
+        if (distance < nearest) nearest = distance;
+      }
+      if (nearest <= tolerance) coveredGuide++;
+    }
+    var onGuide = 0;
+    for (final point in userSamples) {
+      var nearest = double.infinity;
+      for (final target in guideSamples) {
+        final distance = (target - point).distance;
+        if (distance < nearest) nearest = distance;
+      }
+      if (nearest <= tolerance) onGuide++;
+    }
+    final coverage = coveredGuide / guideSamples.length;
+    final precision = onGuide / userSamples.length;
+    final score = coverage * 0.55 + precision * 0.45;
+    setState(() => _finished = true);
+    widget.onResult(score);
   }
   @override Widget build(BuildContext context) {
     return Container(decoration: BoxDecoration(color: const Color(0xFFFFFCF2), border: Border.all(color: const Color(0xFFE9E1C9)), borderRadius: BorderRadius.circular(22)),
