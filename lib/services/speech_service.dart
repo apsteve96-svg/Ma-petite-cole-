@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
 class SpeechService {
@@ -11,18 +12,33 @@ class SpeechService {
     await _tts.setVolume(1.0);
   }
 
-  Future<void> speak(String text) async {
-    await _configuration;
-    await _tts.stop();
-    await _tts.speak(text);
+  Future<bool> speak(String text) async {
+    try {
+      await _configuration;
+      await _tts.stop();
+      await _tts.speak(text);
+      return true;
+    } on PlatformException {
+      return false;
+    } catch (_) {
+      return false;
+    }
   }
 
   Future<void> stop() async {
-    await _configuration;
-    await _tts.stop();
+    try {
+      await _configuration;
+      await _tts.stop();
+    } catch (_) {
+      // Speech is an optional enhancement; learning remains usable without it.
+    }
   }
 
   Future<void> dispose() async {
-    await _tts.stop();
+    try {
+      await _tts.stop();
+    } catch (_) {
+      // The platform speech engine may be unavailable or already disposed.
+    }
   }
 }
