@@ -1,34 +1,48 @@
 # Ma Petite École — Lucia
 
-Application éducative Android privée, conçue pour accompagner Lucia dans ses apprentissages à la maison.
+Application Android privée pour accompagner Lucia (4 ans, bientôt 5) dans ses apprentissages à la maison.
 
-## Périmètre actuel
+## Fonctionnalités actuelles
 
-- Une seule enfant : Lucia.
-- Niveau de départ : Maternelle 2 (environ 4–5 ans).
-- Utilisation familiale privée, sans comptes publics ni espace enseignant.
-- Fonctionnement hors ligne, sans serveur ni abonnement.
-- Progression enregistrée localement sur l'appareil avec les étoiles et les activités terminées.
-- Activités courtes, ludiques et en français.
+- Catalogue embarqué de 12 activités en français.
+- Découverte des couleurs, des nombres, des formes, des lettres, du corps, des animaux, des fruits, de l'hygiène et des suites logiques.
+- Exercices courts avec correction immédiate et récompense en étoiles.
+- Lecture des consignes par la synthèse vocale française disponible sur Android.
+- Suivi local des activités terminées et du meilleur nombre d'étoiles.
+- Espace parent avec bilan, export et restauration des progrès.
 
-## Coût et confidentialité
+## Hors ligne et sans frais récurrents
 
-Le projet est conçu pour fonctionner sans dépense récurrente : aucune base de données hébergée, aucun abonnement, aucune API payante et aucune publicité. Les progrès restent sur l'appareil. Il est recommandé de conserver une sauvegarde de l'appareil pour éviter de perdre les données locales.
+L'application n'utilise ni compte, ni serveur, ni publicité, ni API payante, ni abonnement. Les activités sont intégrées à l'APK et les progrès restent dans le stockage privé de l'application.
 
-Aucun mot de passe, secret ou clé privée ne doit être commité dans ce dépôt.
+La voix dépend du moteur de synthèse installé sur le téléphone et de la disponibilité de la voix française.
 
-## Démarrage
+## Sauvegarder les progrès
+
+Dans l'espace parent :
+1. Appuyer sur **Exporter** pour copier la sauvegarde JSON dans le presse-papiers.
+2. Coller le texte dans un fichier privé (par exemple un fichier texte conservé sur un ordinateur ou un support personnel).
+3. Pour restaurer, copier intégralement le JSON sauvegardé puis appuyer sur **Restaurer** dans l'application.
+
+La restauration remplace la progression locale actuelle. Exportez-la d'abord si vous souhaitez la conserver. La sauvegarde ne quitte pas le téléphone tant que l'adulte ne la copie ou ne la partage pas volontairement.
+
+## Développement
 
 Prérequis : Flutter stable et Android SDK.
 
 ```bash
 flutter pub get
-flutter analyze
-flutter test
+flutter analyze --fatal-warnings
+flutter test --reporter expanded
 flutter run
+flutter build apk --debug
 ```
 
-## État du projet
+La CI GitHub exécute l'analyse, les tests et la compilation d'un APK debug. Une compilation réussie ne remplace pas les essais sur le téléphone réel.
 
-Les fonctionnalités ne sont considérées prêtes pour un usage fiable qu'après réussite des tests automatisés, essais sur appareil Android et vérification de la sauvegarde locale.
+## Protection et limites
 
+- Aucun profil public ni collecte distante de données enfant.
+- Aucun identifiant, mot de passe ou secret à ajouter au dépôt.
+- La désinstallation de l'application peut supprimer les progrès locaux : conservez une sauvegarde.
+- Les activités doivent être accompagnées par un adulte et adaptées au rythme de l'enfant.
