@@ -30,8 +30,8 @@ class ActivityCatalog {
     ]),
     LearningActivity(id:'letters-01', title:'J’écoute les sons', subtitle:'Découvrir les premières lettres', domain:'Langage', emoji:'🔤', colorValue:0xFFE1F3F1, questions:[
       ActivityQuestion(prompt:'Quel mot commence par le son « M » ?', illustration:'letter-m', choices:['Maison','Soleil','Bateau'], correctIndex:0, choiceIllustrations:['house','sun','boat'], explanation:'Maison commence par le son M. Écoute : Mmm… maison. Bravo !'),
-      ActivityQuestion(prompt:'Quelle est la première lettre de « banane » ?', illustration:'letter', choices:['A','B','C'], correctIndex:1),
-      ActivityQuestion(prompt:'Quel mot commence comme « papa » ?', illustration:'letter', choices:['Poule','Lune','Moto'], correctIndex:0),
+      ActivityQuestion(prompt:'Quelle est la première lettre de « banane » ?', illustration:'letter-b', choices:['A','B','C'], correctIndex:1, choiceIllustrations:['letter-a','letter-b','letter-c']),
+      ActivityQuestion(prompt:'Quel mot commence comme « papa » ?', illustration:'letter-p', choices:['Poule','Lune','Moto'], correctIndex:0, choiceIllustrations:['chicken','moon','motorbike']),
     ]),
     LearningActivity(id:'numbers-02', title:'Les nombres jusqu’à 10', subtitle:'Compter et comparer', domain:'Mathématiques', emoji:'🔟', colorValue:0xFFFFF0D9, questions:[
       ActivityQuestion(prompt:'Combien font 4 doigts et 1 doigt ?', illustration:'hands', choices:['4','5','6'], correctIndex:1),
@@ -39,9 +39,9 @@ class ActivityCatalog {
       ActivityQuestion(prompt:'Quel groupe contient le plus de fruits ? 🍎🍎🍎 ou 🍎🍎', illustration:'apple', choices:['Le premier groupe','Le deuxième groupe','Ils sont égaux'], correctIndex:0),
     ]),
     LearningActivity(id:'alphabet-02', title:'Je découvre l’alphabet', subtitle:'Reconnaître les lettres', domain:'Langage', emoji:'🔠', colorValue:0xFFE8E8FF, questions:[
-      ActivityQuestion(prompt:'Quelle lettre commence le mot « Lune » ?', illustration:'letter', choices:['L','M','S'], correctIndex:0),
-      ActivityQuestion(prompt:'Quelle lettre vient après A ?', illustration:'letter', choices:['C','B','D'], correctIndex:1),
-      ActivityQuestion(prompt:'Quel mot commence par la lettre P ?', illustration:'letter', choices:['Pomme','École','Soleil'], correctIndex:0),
+      ActivityQuestion(prompt:'Quelle lettre commence le mot « Lune » ?', illustration:'letter-l', choices:['L','M','S'], correctIndex:0, choiceIllustrations:['letter-l','letter-m','letter-s']),
+      ActivityQuestion(prompt:'Quelle lettre vient après A ?', illustration:'letter-b', choices:['C','B','D'], correctIndex:1, choiceIllustrations:['letter-c','letter-b','letter-d']),
+      ActivityQuestion(prompt:'Quel mot commence par la lettre P ?', illustration:'letter-p', choices:['Pomme','École','Soleil'], correctIndex:0, choiceIllustrations:['apple','school','sun']),
     ]),
     LearningActivity(id:'body-01', title:'Mon corps', subtitle:'Nommer les parties du corps', domain:'Découverte du monde', emoji:'🧒', colorValue:0xFFFFE8EF, questions:[
       ActivityQuestion(prompt:'Avec quelle partie du corps entend-on ?', illustration:'ear', choices:['Les oreilles','Les genoux','Les mains'], correctIndex:0),
