@@ -64,7 +64,7 @@ class _TracingPageState extends State<TracingPage> {
   @override void initState() { super.initState(); WidgetsBinding.instance.addPostFrameCallback((_) => _sayInstruction()); }
   @override void dispose() { _speech.dispose(); super.dispose(); }
   String get _label => _patterns.entries.firstWhere((e) => e.value == _selected).key;
-  Future<void> _sayInstruction() async { await _speech.speak('Lucia, trace avec ton doigt : ' + _label + '. Commence au point vert et suis le chemin.'); }
+  Future<void> _sayInstruction() async { await _speech.speak('Lucia, trace avec ton doigt : ' + _label + '. Commence au point vert et suis le chemin. Pour une lettre en plusieurs traits, lève ton doigt puis recommence au point vert suivant.'); }
   void _onResult(double ratio) {
     final good = ratio >= 0.48;
     setState(() => _feedback = good ? 'Bravo Lucia ! Tu as bien suivi le chemin ! 🌟' : 'Très bien, recommence doucement. Tu peux suivre les pointillés !');
@@ -76,7 +76,7 @@ class _TracingPageState extends State<TracingPage> {
       body: SafeArea(child: ListView(padding: const EdgeInsets.all(18), children: [
         const Text('Je prépare ma main à écrire', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900)),
         const SizedBox(height: 8),
-        const Text('Choisis un tracé, puis suis les pointillés avec ton doigt. Tu peux recommencer autant de fois que tu veux.'),
+        const Text('Choisis un tracé, puis suis les pointillés avec ton doigt. Pour une lettre en plusieurs traits, lève ton doigt à la fin de chaque trait et repars du point vert suivant. Tu peux recommencer autant de fois que tu veux.'),
         const SizedBox(height: 18),
         DropdownButtonFormField<String>(
           value: _selected,
@@ -85,7 +85,7 @@ class _TracingPageState extends State<TracingPage> {
           onChanged: (value) { if (value == null) return; setState(() { _selected = value; _feedback = null; }); _sayInstruction(); },
         ),
         const SizedBox(height: 14),
-        Row(children: const [Icon(Icons.circle, color: Colors.green, size: 13), SizedBox(width: 5), Text('Départ'), SizedBox(width: 18), Icon(Icons.flag_rounded, color: Colors.red, size: 16), SizedBox(width: 5), Text('Arrivée')]),
+        Row(children: const [Icon(Icons.circle, color: Colors.green, size: 13), SizedBox(width: 5), Text('Départ'), SizedBox(width: 18), Icon(Icons.flag_rounded, color: Colors.red, size: 16), SizedBox(width: 5), Text('Arrivée'), SizedBox(width: 18), Icon(Icons.circle, color: Color(0xFFE6A12A), size: 13), SizedBox(width: 5), Text('Fin d’un trait')]),
         const SizedBox(height: 10),
         _TraceCanvas(key: ValueKey('$_selected-$_attempt'), pattern: _selected, onResult: _onResult),
         if (_feedback != null) Padding(padding: const EdgeInsets.only(top: 14), child: Text(_feedback!, textAlign: TextAlign.center, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800))),
