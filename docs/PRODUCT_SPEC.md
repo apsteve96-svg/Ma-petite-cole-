@@ -23,6 +23,12 @@ Application familiale privée pour une seule enfant, Lucia. Première cible : Ma
 5. Découverte du monde : corps, hygiène, animaux, plantes et environnement.
 6. Éveil artistique, musical et motricité.
 
+## Progression pédagogique enrichie
+
+L'application comprend des ateliers de prélecture, pré-mathématique, découverte du monde et graphisme. Les exercices numériques originaux couvrent les gestes préparatoires (traits verticaux et horizontaux, obliques, vagues, zigzags, ponts, ronds), puis des tracés guidés de lettres et chiffres. Le geste se réalise directement au doigt, avec une zone de départ et une zone d'arrivée et un retour encourageant.
+
+Les activités s'appuient sur les compétences générales du programme maternel béninois et sur l'organisation en ateliers décrite dans le Livret 2 IFADEM. Les fiches Papilumo ne sont pas reproduites ; les contenus protégés du cahier MEMP ne sont pas redistribués sans preuve de licence.
+
 ## Fonctionnalités
 
 - Accueil personnalisé au prénom de Lucia.
