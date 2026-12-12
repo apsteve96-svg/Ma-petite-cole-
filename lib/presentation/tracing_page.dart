@@ -83,7 +83,7 @@ class _TraceCanvasState extends State<_TraceCanvas> {
     }
     var near = 0;
     for (final point in _points) {
-      final distance = samples.map((p) => (p - point).distance).reduce(math.min);
+      final distance = samples.map((p) => (p - point).distance).reduce((a, b) => a < b ? a : b);
       if (distance <= math.max(24, size.shortestSide * 0.09)) near++;
     }
     _finished = true;
