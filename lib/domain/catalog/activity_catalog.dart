@@ -29,7 +29,7 @@ class ActivityCatalog {
       ActivityQuestion(prompt:'Que fait-on quand on a soif ?', illustration:'water', choices:['Boire de l’eau','Manger du sable','Fermer les yeux'], correctIndex:0),
     ]),
     LearningActivity(id:'letters-01', title:'J’écoute les sons', subtitle:'Découvrir les premières lettres', domain:'Langage', emoji:'🔤', colorValue:0xFFE1F3F1, questions:[
-      ActivityQuestion(prompt:'Quel mot commence par le son « M » ?', illustration:'letter', choices:['Maison','Soleil','Bateau'], correctIndex:0),
+      ActivityQuestion(prompt:'Quel mot commence par le son « M » ?', illustration:'letter-m', choices:['Maison','Soleil','Bateau'], correctIndex:0, choiceIllustrations:['house','sun','boat'], explanation:'Maison commence par le son M. Écoute : Mmm… maison. Bravo !'),
       ActivityQuestion(prompt:'Quelle est la première lettre de « banane » ?', illustration:'letter', choices:['A','B','C'], correctIndex:1),
       ActivityQuestion(prompt:'Quel mot commence comme « papa » ?', illustration:'letter', choices:['Poule','Lune','Moto'], correctIndex:0),
     ]),
