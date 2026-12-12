@@ -40,9 +40,9 @@ class _ActivityPageState extends State<ActivityPage> {
     final correct = index == _question.correctIndex;
     setState(() { _selectedIndex = index; _answered = true; if (correct) _correctAnswers++; });
     if (correct) {
-      await _speakText('Bravo Lucia ! Très bonne réponse. Tu as bien observé !');
+      await _speakText(_question.explanation ?? 'Bravo Lucia ! Très bonne réponse. Tu as bien observé !');
     } else {
-      await _speakText('Ce n’est pas grave, Lucia. On apprend en essayant. La bonne réponse est ' + _question.choices[_question.correctIndex] + '. Tu vas y arriver !');
+      await _speakText('Ce n’est pas grave, Lucia. On apprend en essayant. La bonne réponse est ' + _question.choices[_question.correctIndex] + '. ' + (_question.explanation ?? 'Regarde bien la bonne réponse. Tu vas y arriver !'));
     }
   }
 
@@ -86,6 +86,27 @@ class _ActivityPageState extends State<ActivityPage> {
           const SizedBox(height: 12),
           Text(_question.prompt, textAlign: TextAlign.center, style: Theme.of(context).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800)),
           const SizedBox(height: 18),
+          if (_question.choiceIllustrations != null && _question.choiceIllustrations!.length == _question.choices.length) ...[
+            GridView.count(
+              crossAxisCount: 3, shrinkWrap: true, physics: const NeverScrollableScrollPhysics(),
+              crossAxisSpacing: 10, mainAxisSpacing: 10, childAspectRatio: 0.72,
+              children: List.generate(_question.choices.length, (index) {
+                final selected = _selectedIndex == index;
+                final correct = _question.correctIndex == index;
+                final reveal = _answered && correct;
+                final wrong = _answered && selected && !correct;
+                final color = reveal ? const Color(0xFFDDF3E4) : wrong ? const Color(0xFFFFE4E4) : Colors.white;
+                return AnimatedContainer(duration: const Duration(milliseconds: 250), decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(20), border: Border.all(color: reveal ? const Color(0xFF239653) : wrong ? Colors.red : const Color(0xFFDCE5DF), width: reveal || wrong ? 3 : 1)),
+                  child: InkWell(borderRadius: BorderRadius.circular(20), onTap: _answered ? null : () => _answer(index), child: Padding(padding: const EdgeInsets.all(7), child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                    Expanded(child: LearningIllustration(name: _question.choiceIllustrations![index])),
+                    const SizedBox(height: 4),
+                    Text(_question.choices[index], textAlign: TextAlign.center, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w900)),
+                    if (reveal) const Icon(Icons.check_circle, color: Color(0xFF239653), size: 25),
+                    if (wrong) const Icon(Icons.refresh_rounded, color: Colors.red, size: 25),
+                  ]))));
+              }),
+            ),
+          ] else ...[
           ...List.generate(_question.choices.length, (index) {
             final selected = _selectedIndex == index, correct = _question.correctIndex == index;
             Color? background;
@@ -97,6 +118,7 @@ class _ActivityPageState extends State<ActivityPage> {
               child: Text(_question.choices[index], style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
             )));
           }),
+          ],
           if (_answered) Padding(padding: const EdgeInsets.symmetric(vertical: 8), child: Text(
             _selectedIndex == _question.correctIndex ? 'Excellent Lucia ! C’est la bonne réponse. 🌟' : 'On apprend en essayant ! La bonne réponse est : ' + _question.choices[_question.correctIndex] + '.',
             textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w700))),
