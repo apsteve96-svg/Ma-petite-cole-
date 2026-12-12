@@ -106,35 +106,54 @@ class _TraceCanvas extends StatefulWidget {
 }
 
 class _TraceCanvasState extends State<_TraceCanvas> {
-  final List<Offset> _points = [];
+  final List<List<Offset>> _strokes = <List<Offset>>[];
+  List<Offset> _activeStroke = <Offset>[];
   bool _finished = false;
-  void _start(DragStartDetails d, Size size) { setState(() { _points.clear(); _finished = false; _points.add(d.localPosition); }); }
-  void _update(DragUpdateDetails d, Size size) { setState(() => _points.add(d.localPosition)); }
-  void _end(DragEndDetails d, Size size) {
-    if (_points.length < 3) return;
-    final guide = _guidePath(size, widget.pattern);
-    final guideSamples = <Offset>[];
-    for (final metric in guide.computeMetrics()) {
+
+  void _start(DragStartDetails details, Size size) {
+    if (_finished) return;
+    setState(() => _activeStroke = <Offset>[details.localPosition]);
+  }
+
+  void _update(DragUpdateDetails details, Size size) {
+    if (_finished || _activeStroke.isEmpty) return;
+    setState(() => _activeStroke.add(details.localPosition));
+  }
+
+  List<Offset> _sample(Path path) {
+    final samples = <Offset>[];
+    for (final metric in path.computeMetrics()) {
       final count = math.max(24, (metric.length / 5).ceil());
       for (var i = 0; i <= count; i++) {
         final tangent = metric.getTangentForOffset(metric.length * i / count);
-        if (tangent != null) guideSamples.add(tangent.position);
+        if (tangent != null) samples.add(tangent.position);
       }
     }
-    if (guideSamples.isEmpty) return;
-    final userPath = Path()..moveTo(_points.first.dx, _points.first.dy);
-    for (final point in _points.skip(1)) { userPath.lineTo(point.dx, point.dy); }
+    return samples;
+  }
+
+  void _end(DragEndDetails details, Size size) {
+    if (_finished) return;
+    if (_activeStroke.length < 3) {
+      setState(() => _activeStroke = <Offset>[]);
+      return;
+    }
+    setState(() {
+      _strokes.add(List<Offset>.of(_activeStroke));
+      _activeStroke = <Offset>[];
+    });
+
+    final guideSamples = _sample(_guidePath(size, widget.pattern));
     final userSamples = <Offset>[];
-    for (final metric in userPath.computeMetrics()) {
-      final count = math.max(24, (metric.length / 5).ceil());
-      for (var i = 0; i <= count; i++) {
-        final tangent = metric.getTangentForOffset(metric.length * i / count);
-        if (tangent != null) userSamples.add(tangent.position);
-      }
+    // Keep each finger movement separate: connecting two letter strokes
+    // would create artificial lines and make multi-stroke glyphs impossible.
+    for (final stroke in _strokes) {
+      final path = Path()..moveTo(stroke.first.dx, stroke.first.dy);
+      for (final point in stroke.skip(1)) { path.lineTo(point.dx, point.dy); }
+      userSamples.addAll(_sample(path));
     }
-    if (userSamples.isEmpty) return;
-    // Evaluate guide coverage and drawing accuracy symmetrically. This avoids
-    // rejecting vertical, curved and multi-stroke paths because of touch sampling.
+    if (guideSamples.isEmpty || userSamples.isEmpty) return;
+
     final tolerance = math.max(28.0, size.shortestSide * 0.12);
     var coveredGuide = 0;
     for (final target in guideSamples) {
@@ -156,23 +175,48 @@ class _TraceCanvasState extends State<_TraceCanvas> {
     }
     final coverage = coveredGuide / guideSamples.length;
     final precision = onGuide / userSamples.length;
-    final score = coverage * 0.55 + precision * 0.45;
-    setState(() => _finished = true);
-    widget.onResult(score);
+    final score = coverage * 0.65 + precision * 0.35;
+    // A glyph is validated only when the full guide is covered. If it has
+    // several strokes, the child can lift the finger and trace the next one.
+    if (coverage >= 0.76 && precision >= 0.55) {
+      setState(() => _finished = true);
+      widget.onResult(score);
+    }
   }
-  @override Widget build(BuildContext context) {
-    return Container(decoration: BoxDecoration(color: const Color(0xFFFFFCF2), border: Border.all(color: const Color(0xFFE9E1C9)), borderRadius: BorderRadius.circular(22)),
-      child: SizedBox(height: 270, width: double.infinity, child: LayoutBuilder(builder: (context, constraints) {
-        final size = Size(constraints.maxWidth, 270);
-        return GestureDetector(behavior: HitTestBehavior.opaque,
-          onPanStart: (d) => _start(d, size), onPanUpdate: (d) => _update(d, size), onPanEnd: (d) => _end(d, size),
-          child: CustomPaint(size: size, painter: _TracePainter(pattern: widget.pattern, points: List<Offset>.of(_points), finished: _finished)),
-        );
-      })),
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        color: const Color(0xFFFFFCF2),
+        border: Border.all(color: const Color(0xFFE9E1C9)),
+        borderRadius: BorderRadius.circular(22),
+      ),
+      child: SizedBox(
+        height: 270,
+        width: double.infinity,
+        child: LayoutBuilder(builder: (context, constraints) {
+          final size = Size(constraints.maxWidth, 270);
+          return GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onPanStart: (details) => _start(details, size),
+            onPanUpdate: (details) => _update(details, size),
+            onPanEnd: (details) => _end(details, size),
+            child: CustomPaint(
+              size: size,
+              painter: _TracePainter(
+                pattern: widget.pattern,
+                strokes: List<List<Offset>>.unmodifiable(_strokes),
+                activeStroke: List<Offset>.of(_activeStroke),
+                finished: _finished,
+              ),
+            ),
+          );
+        }),
+      ),
     );
   }
 }
-
 const Map<String, List<List<Offset>>> _glyphStrokes = {
   'number0': [
     [Offset(0.5, 0.18), Offset(0.3, 0.2), Offset(0.22, 0.38), Offset(0.22, 0.64), Offset(0.32, 0.8), Offset(0.5, 0.82), Offset(0.68, 0.8), Offset(0.78, 0.64), Offset(0.78, 0.38), Offset(0.68, 0.2), Offset(0.5, 0.18)],
@@ -332,14 +376,31 @@ Path _guidePath(Size size, String pattern) {
 }
 
 class _TracePainter extends CustomPainter {
-  _TracePainter({required this.pattern, required this.points, required this.finished});
-  final String pattern; final List<Offset> points; final bool finished;
-  @override void paint(Canvas canvas, Size size) {
+  _TracePainter({
+    required this.pattern,
+    required this.strokes,
+    required this.activeStroke,
+    required this.finished,
+  });
+  final String pattern;
+  final List<List<Offset>> strokes;
+  final List<Offset> activeStroke;
+  final bool finished;
+
+  @override
+  void paint(Canvas canvas, Size size) {
     final guide = _guidePath(size, pattern);
-    final background = Paint()..color = const Color(0xFFFFFCF2);
-    canvas.drawRRect(RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(22)), background);
-    final dashPaint = Paint()..color = const Color(0xFF9AA7A0)..style = PaintingStyle.stroke..strokeWidth = 5..strokeCap = StrokeCap.round;
-    for (final metric in guide.computeMetrics()) {
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(Offset.zero & size, const Radius.circular(22)),
+      Paint()..color = const Color(0xFFFFFCF2),
+    );
+    final metrics = guide.computeMetrics().toList();
+    final dashPaint = Paint()
+      ..color = const Color(0xFF9AA7A0)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 5
+      ..strokeCap = StrokeCap.round;
+    for (final metric in metrics) {
       var distance = 0.0;
       while (distance < metric.length) {
         final end = math.min(distance + 12, metric.length);
@@ -347,16 +408,36 @@ class _TracePainter extends CustomPainter {
         distance += 23;
       }
     }
-    final first = guide.computeMetrics().first.getTangentForOffset(0)?.position;
-    final lastMetric = guide.computeMetrics().last;
-    final last = lastMetric.getTangentForOffset(lastMetric.length)?.position;
-    if (first != null) canvas.drawCircle(first, 10, Paint()..color = Colors.green);
-    if (last != null) canvas.drawCircle(last, 10, Paint()..color = Colors.red);
-    if (points.length > 1) {
-      final path = Path()..moveTo(points.first.dx, points.first.dy);
-      for (final point in points.skip(1)) { path.lineTo(point.dx, point.dy); }
-      canvas.drawPath(path, Paint()..color = const Color(0xFF287C72)..style = PaintingStyle.stroke..strokeWidth = 8..strokeCap = StrokeCap.round..strokeJoin = StrokeJoin.round);
+    // Each disconnected contour has its own start marker. The final end
+    // marker is red; intermediate stroke ends are amber.
+    for (var index = 0; index < metrics.length; index++) {
+      final metric = metrics[index];
+      final first = metric.getTangentForOffset(0)?.position;
+      final last = metric.getTangentForOffset(metric.length)?.position;
+      if (first != null) canvas.drawCircle(first, 9, Paint()..color = Colors.green);
+      if (last != null) {
+        final color = index == metrics.length - 1 ? Colors.red : const Color(0xFFE6A12A);
+        canvas.drawCircle(last, 8, Paint()..color = color);
+      }
+    }
+    final userPaint = Paint()
+      ..color = const Color(0xFF287C72)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 8
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    for (final stroke in <List<Offset>>[...strokes, if (activeStroke.isNotEmpty) activeStroke]) {
+      if (stroke.length < 2) continue;
+      final path = Path()..moveTo(stroke.first.dx, stroke.first.dy);
+      for (final point in stroke.skip(1)) { path.lineTo(point.dx, point.dy); }
+      canvas.drawPath(path, userPaint);
     }
   }
-  @override bool shouldRepaint(covariant _TracePainter old) => old.points != points || old.pattern != pattern || old.finished != finished;
+
+  @override
+  bool shouldRepaint(covariant _TracePainter old) =>
+      old.strokes != strokes ||
+      old.activeStroke != activeStroke ||
+      old.pattern != pattern ||
+      old.finished != finished;
 }
