@@ -23,9 +23,39 @@ class _TracingPageState extends State<TracingPage> {
     'La lettre A': 'letterA',
     'La lettre B': 'letterB',
     'La lettre C': 'letterC',
+    'La lettre D': 'letterD',
+    'La lettre E': 'letterE',
+    'La lettre F': 'letterF',
+    'La lettre G': 'letterG',
+    'La lettre H': 'letterH',
+    'La lettre I': 'letterI',
+    'La lettre J': 'letterJ',
+    'La lettre K': 'letterK',
+    'La lettre L': 'letterL',
+    'La lettre M': 'letterM',
+    'La lettre N': 'letterN',
+    'La lettre O': 'letterO',
+    'La lettre P': 'letterP',
+    'La lettre Q': 'letterQ',
+    'La lettre R': 'letterR',
+    'La lettre S': 'letterS',
+    'La lettre T': 'letterT',
+    'La lettre U': 'letterU',
+    'La lettre V': 'letterV',
+    'La lettre W': 'letterW',
+    'La lettre X': 'letterX',
+    'La lettre Y': 'letterY',
+    'La lettre Z': 'letterZ',
+    'Le chiffre 0': 'number0',
     'Le chiffre 1': 'number1',
     'Le chiffre 2': 'number2',
     'Le chiffre 3': 'number3',
+    'Le chiffre 4': 'number4',
+    'Le chiffre 5': 'number5',
+    'Le chiffre 6': 'number6',
+    'Le chiffre 7': 'number7',
+    'Le chiffre 8': 'number8',
+    'Le chiffre 9': 'number9',
   };
   String _selected = 'vertical';
   final _speech = SpeechService();
@@ -111,6 +141,133 @@ class _TraceCanvasState extends State<_TraceCanvas> {
   }
 }
 
+const Map<String, List<List<Offset>>> _glyphStrokes = {
+  'number0': [
+    [Offset(0.5, 0.18), Offset(0.3, 0.2), Offset(0.22, 0.38), Offset(0.22, 0.64), Offset(0.32, 0.8), Offset(0.5, 0.82), Offset(0.68, 0.8), Offset(0.78, 0.64), Offset(0.78, 0.38), Offset(0.68, 0.2), Offset(0.5, 0.18)],
+  ],
+  'number1': [
+    [Offset(0.36, 0.34), Offset(0.52, 0.18), Offset(0.52, 0.82)],
+    [Offset(0.34, 0.82), Offset(0.7, 0.82)],
+  ],
+  'number2': [
+    [Offset(0.24, 0.32), Offset(0.38, 0.18), Offset(0.62, 0.18), Offset(0.77, 0.32), Offset(0.75, 0.44), Offset(0.22, 0.82), Offset(0.78, 0.82)],
+  ],
+  'number3': [
+    [Offset(0.25, 0.26), Offset(0.43, 0.18), Offset(0.64, 0.2), Offset(0.77, 0.34), Offset(0.68, 0.48), Offset(0.46, 0.5)],
+    [Offset(0.46, 0.5), Offset(0.68, 0.52), Offset(0.78, 0.68), Offset(0.65, 0.81), Offset(0.42, 0.82), Offset(0.24, 0.74)],
+  ],
+  'number4': [
+    [Offset(0.64, 0.82), Offset(0.64, 0.18), Offset(0.2, 0.62), Offset(0.8, 0.62)],
+  ],
+  'number5': [
+    [Offset(0.74, 0.18), Offset(0.3, 0.18), Offset(0.27, 0.48), Offset(0.57, 0.46), Offset(0.75, 0.58), Offset(0.75, 0.7), Offset(0.61, 0.82), Offset(0.37, 0.82), Offset(0.22, 0.73)],
+  ],
+  'number6': [
+    [Offset(0.7, 0.2), Offset(0.49, 0.18), Offset(0.3, 0.32), Offset(0.22, 0.58), Offset(0.27, 0.74), Offset(0.44, 0.82), Offset(0.65, 0.79), Offset(0.77, 0.64), Offset(0.72, 0.51), Offset(0.55, 0.46), Offset(0.34, 0.52), Offset(0.25, 0.64)],
+  ],
+  'number7': [
+    [Offset(0.22, 0.18), Offset(0.78, 0.18), Offset(0.42, 0.82)],
+  ],
+  'number8': [
+    [Offset(0.5, 0.5), Offset(0.3, 0.43), Offset(0.28, 0.28), Offset(0.4, 0.18), Offset(0.61, 0.18), Offset(0.73, 0.29), Offset(0.68, 0.43), Offset(0.5, 0.5), Offset(0.29, 0.59), Offset(0.25, 0.73), Offset(0.39, 0.82), Offset(0.62, 0.82), Offset(0.76, 0.72), Offset(0.7, 0.59), Offset(0.5, 0.5)],
+  ],
+  'number9': [
+    [Offset(0.72, 0.5), Offset(0.63, 0.34), Offset(0.43, 0.3), Offset(0.27, 0.4), Offset(0.25, 0.56), Offset(0.39, 0.66), Offset(0.6, 0.63), Offset(0.75, 0.49), Offset(0.73, 0.3), Offset(0.6, 0.18), Offset(0.4, 0.18)],
+  ],
+  'letterA': [
+    [Offset(0.18, 0.82), Offset(0.5, 0.18), Offset(0.82, 0.82)],
+    [Offset(0.31, 0.57), Offset(0.69, 0.57)],
+  ],
+  'letterB': [
+    [Offset(0.25, 0.18), Offset(0.25, 0.82), Offset(0.58, 0.82), Offset(0.76, 0.73), Offset(0.76, 0.62), Offset(0.64, 0.52), Offset(0.25, 0.52)],
+    [Offset(0.25, 0.52), Offset(0.61, 0.52), Offset(0.78, 0.4), Offset(0.76, 0.27), Offset(0.59, 0.18), Offset(0.25, 0.18)],
+  ],
+  'letterC': [
+    [Offset(0.78, 0.27), Offset(0.63, 0.18), Offset(0.39, 0.18), Offset(0.22, 0.34), Offset(0.2, 0.66), Offset(0.38, 0.82), Offset(0.64, 0.82), Offset(0.79, 0.72)],
+  ],
+  'letterD': [
+    [Offset(0.25, 0.18), Offset(0.25, 0.82), Offset(0.53, 0.82), Offset(0.75, 0.68), Offset(0.8, 0.5), Offset(0.75, 0.32), Offset(0.53, 0.18), Offset(0.25, 0.18)],
+  ],
+  'letterE': [
+    [Offset(0.75, 0.18), Offset(0.25, 0.18), Offset(0.25, 0.82), Offset(0.76, 0.82)],
+    [Offset(0.25, 0.5), Offset(0.65, 0.5)],
+  ],
+  'letterF': [
+    [Offset(0.25, 0.82), Offset(0.25, 0.18), Offset(0.76, 0.18)],
+    [Offset(0.25, 0.5), Offset(0.65, 0.5)],
+  ],
+  'letterG': [
+    [Offset(0.77, 0.29), Offset(0.63, 0.18), Offset(0.4, 0.18), Offset(0.22, 0.34), Offset(0.2, 0.66), Offset(0.38, 0.82), Offset(0.67, 0.82), Offset(0.79, 0.68), Offset(0.79, 0.54), Offset(0.55, 0.54)],
+  ],
+  'letterH': [
+    [Offset(0.24, 0.18), Offset(0.24, 0.82)],
+    [Offset(0.76, 0.18), Offset(0.76, 0.82)],
+    [Offset(0.24, 0.5), Offset(0.76, 0.5)],
+  ],
+  'letterI': [
+    [Offset(0.32, 0.18), Offset(0.68, 0.18)],
+    [Offset(0.5, 0.18), Offset(0.5, 0.82)],
+    [Offset(0.32, 0.82), Offset(0.68, 0.82)],
+  ],
+  'letterJ': [
+    [Offset(0.34, 0.18), Offset(0.76, 0.18), Offset(0.76, 0.66), Offset(0.65, 0.82), Offset(0.42, 0.82), Offset(0.25, 0.69)],
+  ],
+  'letterK': [
+    [Offset(0.25, 0.18), Offset(0.25, 0.82)],
+    [Offset(0.75, 0.18), Offset(0.25, 0.53), Offset(0.78, 0.82)],
+  ],
+  'letterL': [
+    [Offset(0.25, 0.18), Offset(0.25, 0.82), Offset(0.77, 0.82)],
+  ],
+  'letterM': [
+    [Offset(0.18, 0.82), Offset(0.18, 0.18), Offset(0.5, 0.55), Offset(0.82, 0.18), Offset(0.82, 0.82)],
+  ],
+  'letterN': [
+    [Offset(0.22, 0.82), Offset(0.22, 0.18), Offset(0.78, 0.82), Offset(0.78, 0.18)],
+  ],
+  'letterO': [
+    [Offset(0.5, 0.18), Offset(0.3, 0.2), Offset(0.2, 0.38), Offset(0.2, 0.64), Offset(0.31, 0.8), Offset(0.5, 0.82), Offset(0.69, 0.8), Offset(0.8, 0.64), Offset(0.8, 0.38), Offset(0.69, 0.2), Offset(0.5, 0.18)],
+  ],
+  'letterP': [
+    [Offset(0.25, 0.82), Offset(0.25, 0.18), Offset(0.59, 0.18), Offset(0.77, 0.31), Offset(0.77, 0.42), Offset(0.61, 0.54), Offset(0.25, 0.54)],
+  ],
+  'letterQ': [
+    [Offset(0.5, 0.18), Offset(0.3, 0.2), Offset(0.2, 0.38), Offset(0.2, 0.64), Offset(0.31, 0.8), Offset(0.5, 0.82), Offset(0.69, 0.8), Offset(0.8, 0.64), Offset(0.8, 0.38), Offset(0.69, 0.2), Offset(0.5, 0.18)],
+    [Offset(0.58, 0.66), Offset(0.82, 0.86)],
+  ],
+  'letterR': [
+    [Offset(0.25, 0.82), Offset(0.25, 0.18), Offset(0.59, 0.18), Offset(0.77, 0.31), Offset(0.77, 0.42), Offset(0.61, 0.54), Offset(0.25, 0.54)],
+    [Offset(0.53, 0.54), Offset(0.8, 0.82)],
+  ],
+  'letterS': [
+    [Offset(0.76, 0.28), Offset(0.61, 0.18), Offset(0.39, 0.18), Offset(0.23, 0.31), Offset(0.28, 0.45), Offset(0.69, 0.57), Offset(0.78, 0.69), Offset(0.62, 0.82), Offset(0.38, 0.82), Offset(0.22, 0.72)],
+  ],
+  'letterT': [
+    [Offset(0.18, 0.18), Offset(0.82, 0.18)],
+    [Offset(0.5, 0.18), Offset(0.5, 0.82)],
+  ],
+  'letterU': [
+    [Offset(0.23, 0.18), Offset(0.23, 0.63), Offset(0.34, 0.8), Offset(0.5, 0.83), Offset(0.67, 0.8), Offset(0.78, 0.63), Offset(0.78, 0.18)],
+  ],
+  'letterV': [
+    [Offset(0.2, 0.18), Offset(0.5, 0.82), Offset(0.8, 0.18)],
+  ],
+  'letterW': [
+    [Offset(0.14, 0.18), Offset(0.31, 0.82), Offset(0.5, 0.48), Offset(0.69, 0.82), Offset(0.86, 0.18)],
+  ],
+  'letterX': [
+    [Offset(0.22, 0.18), Offset(0.78, 0.82)],
+    [Offset(0.78, 0.18), Offset(0.22, 0.82)],
+  ],
+  'letterY': [
+    [Offset(0.2, 0.18), Offset(0.5, 0.5), Offset(0.8, 0.18)],
+    [Offset(0.5, 0.5), Offset(0.5, 0.82)],
+  ],
+  'letterZ': [
+    [Offset(0.22, 0.18), Offset(0.78, 0.18), Offset(0.22, 0.82), Offset(0.78, 0.82)],
+  ],
+};
+
 Path _guidePath(Size size, String pattern) {
   final w = size.width, h = size.height;
   final p = Path();
@@ -126,12 +283,18 @@ Path _guidePath(Size size, String pattern) {
     case 'spiral': p.moveTo(w * .5, h * .5); p.cubicTo(w * .38, h * .36, w * .24, h * .5, w * .34, h * .64); p.cubicTo(w * .48, h * .82, w * .72, h * .7, w * .7, h * .48); p.cubicTo(w * .68, h * .18, w * .28, h * .12, w * .18, h * .45); break;
     case 'rectangle': p.addRect(Rect.fromCenter(center: Offset(w * .5, h * .5), width: w * .58, height: h * .58)); break;
     case 'cross': p.moveTo(w * .5, h * .2); p.lineTo(w * .5, h * .8); p.moveTo(w * .2, h * .5); p.lineTo(w * .8, h * .5); break;
-    case 'letterA': p.moveTo(w * .28, h * .8); p.lineTo(w * .5, h * .2); p.lineTo(w * .72, h * .8); p.moveTo(w * .37, h * .56); p.lineTo(w * .63, h * .56); break;
-    case 'letterB': p.moveTo(w * .35, h * .2); p.lineTo(w * .35, h * .8); p.lineTo(w * .58, h * .8); p.quadraticBezierTo(w * .86, h * .8, w * .72, h * .62); p.quadraticBezierTo(w * .68, h * .53, w * .35, h * .52); p.moveTo(w * .35, h * .52); p.lineTo(w * .58, h * .52); p.quadraticBezierTo(w * .84, h * .52, w * .72, h * .34); p.quadraticBezierTo(w * .68, h * .2, w * .35, h * .2); break;
-    case 'letterC': p.moveTo(w * .75, h * .28); p.cubicTo(w * .25, h * .02, w * .12, h * .82, w * .75, h * .72); break;
-    case 'number1': p.moveTo(w * .38, h * .35); p.lineTo(w * .52, h * .2); p.lineTo(w * .52, h * .8); break;
-    case 'number2': p.moveTo(w * .25, h * .35); p.quadraticBezierTo(w * .5, h * .05, w * .75, h * .35); p.quadraticBezierTo(w * .8, h * .48, w * .25, h * .8); p.lineTo(w * .78, h * .8); break;
-    case 'number3': p.moveTo(w * .28, h * .28); p.quadraticBezierTo(w * .82, h * .08, w * .68, h * .42); p.quadraticBezierTo(w * .62, h * .5, w * .43, h * .5); p.quadraticBezierTo(w * .88, h * .48, w * .72, h * .75); p.quadraticBezierTo(w * .58, h * .92, w * .25, h * .75); break;
+    default:
+      final strokes = _glyphStrokes[pattern];
+      if (strokes != null) {
+        for (final stroke in strokes) {
+          if (stroke.isEmpty) continue;
+          p.moveTo(w * stroke.first.dx, h * stroke.first.dy);
+          for (final point in stroke.skip(1)) {
+            p.lineTo(w * point.dx, h * point.dy);
+          }
+        }
+      }
+      break;
   }
   return p;
 }
