@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ma_petite_ecole/domain/catalog/activity_catalog.dart';
+import 'package:ma_petite_ecole/presentation/learning_illustration.dart';
 
 void main() {
   group('ActivityCatalog', () {
@@ -14,6 +15,18 @@ void main() {
         for (final question in activity.questions) {
           expect(question.choices, isNotEmpty);
           expect(question.correctIndex, inInclusiveRange(0, question.choices.length - 1));
+        }
+      }
+    });
+    test('all visual answer choices have a bundled illustration', () {
+      for (final activity in ActivityCatalog.activities) {
+        for (final question in activity.questions) {
+          final visuals = question.choiceIllustrations;
+          if (visuals == null) continue;
+          expect(visuals.length, question.choices.length, reason: question.prompt);
+          for (final visual in visuals) {
+            expect(LearningIllustration.hasIllustration(visual), isTrue, reason: 'Missing illustration: $visual');
+          }
         }
       }
     });
