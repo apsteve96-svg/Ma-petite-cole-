@@ -209,7 +209,7 @@ class _LearningHomePageState extends State<LearningHomePage> {
       builder: (context) => AlertDialog(
         title: const Text('Espace parent'),
         content: const Text(
-          'Le suivi local des activités est disponible sur cet appareil. '
+          'Les activités et les progrès de Lucia sont conservés localement sur cet appareil. '
           'Les comptes parent et la synchronisation sécurisée seront ajoutés '
           'après la mise en place du backend.',
         ),
