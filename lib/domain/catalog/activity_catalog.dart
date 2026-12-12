@@ -33,6 +33,36 @@ class ActivityCatalog {
       ActivityQuestion(prompt:'Quelle est la première lettre de « banane » ?', choices:['A','B','C'], correctIndex:1),
       ActivityQuestion(prompt:'Quel mot commence comme « papa » ?', choices:['Poule','Lune','Moto'], correctIndex:0),
     ]),
+    LearningActivity(id:'numbers-02', title:'Les nombres jusqu’à 10', subtitle:'Compter et comparer', domain:'Mathématiques', emoji:'🔟', colorValue:0xFFFFF0D9, questions:[
+      ActivityQuestion(prompt:'Combien font 4 doigts et 1 doigt ?', choices:['4','5','6'], correctIndex:1),
+      ActivityQuestion(prompt:'Quel nombre vient après 6 ?', choices:['5','7','9'], correctIndex:1),
+      ActivityQuestion(prompt:'Quel groupe contient le plus de fruits ? 🍎🍎🍎 ou 🍎🍎', choices:['Le premier groupe','Le deuxième groupe','Ils sont égaux'], correctIndex:0),
+    ]),
+    LearningActivity(id:'alphabet-02', title:'Je découvre l’alphabet', subtitle:'Reconnaître les lettres', domain:'Langage', emoji:'🔠', colorValue:0xFFE8E8FF, questions:[
+      ActivityQuestion(prompt:'Quelle lettre commence le mot « Lune » ?', choices:['L','M','S'], correctIndex:0),
+      ActivityQuestion(prompt:'Quelle lettre vient après A ?', choices:['C','B','D'], correctIndex:1),
+      ActivityQuestion(prompt:'Quel mot commence par la lettre P ?', choices:['Pomme','École','Soleil'], correctIndex:0),
+    ]),
+    LearningActivity(id:'body-01', title:'Mon corps', subtitle:'Nommer les parties du corps', domain:'Découverte du monde', emoji:'🧒', colorValue:0xFFFFE8EF, questions:[
+      ActivityQuestion(prompt:'Avec quelle partie du corps entend-on ?', choices:['Les oreilles','Les genoux','Les mains'], correctIndex:0),
+      ActivityQuestion(prompt:'Combien avons-nous de mains ?', choices:['Une','Deux','Trois'], correctIndex:1),
+      ActivityQuestion(prompt:'Avec quoi voit-on ?', choices:['Les yeux','Le nez','Les pieds'], correctIndex:0),
+    ]),
+    LearningActivity(id:'fruits-01', title:'Les fruits et les aliments', subtitle:'Reconnaître ce que l’on mange', domain:'Découverte du monde', emoji:'🍉', colorValue:0xFFE6F5E7, questions:[
+      ActivityQuestion(prompt:'Lequel est un fruit ?', choices:['La mangue','La chaise','Le cahier'], correctIndex:0),
+      ActivityQuestion(prompt:'Quel aliment est souvent orange ?', choices:['La carotte','Le lait','Le pain'], correctIndex:0),
+      ActivityQuestion(prompt:'Que faut-il faire avant de manger un fruit ?', choices:['Le laver','Le jeter par terre','Le cacher'], correctIndex:0),
+    ]),
+    LearningActivity(id:'patterns-01', title:'Je continue les suites', subtitle:'Observer et trouver ce qui vient après', domain:'Logique', emoji:'🧩', colorValue:0xFFE5F1FF, questions:[
+      ActivityQuestion(prompt:'🔴 🔵 🔴 🔵 … Quelle couleur vient ensuite ?', choices:['Rouge','Vert','Jaune'], correctIndex:0),
+      ActivityQuestion(prompt:'🐱 🐶 🐱 🐶 … Quel animal vient ensuite ?', choices:['Chat','Poisson','Oiseau'], correctIndex:0),
+      ActivityQuestion(prompt:'1, 2, 1, 2, … Quel nombre vient ensuite ?', choices:['1','3','4'], correctIndex:0),
+    ]),
+    LearningActivity(id:'hygiene-02', title:'Je prends soin de moi', subtitle:'Les habitudes du quotidien', domain:'Vie quotidienne', emoji:'🪥', colorValue:0xFFFFE9E0, questions:[
+      ActivityQuestion(prompt:'Quand faut-il se brosser les dents ?', choices:['Le matin et le soir','Une fois par semaine','Jamais'], correctIndex:0),
+      ActivityQuestion(prompt:'Que fait-on après être allé aux toilettes ?', choices:['On se lave les mains','On court sans rien faire','On mange'], correctIndex:0),
+      ActivityQuestion(prompt:'Quel geste aide à rester propre ?', choices:['Prendre un bain ou une douche','Garder les mains sales','Ne jamais changer de vêtements'], correctIndex:0),
+    ]),
   ];
   static LearningActivity? byId(String id) {
     for (final activity in activities) { if (activity.id == id) return activity; }
