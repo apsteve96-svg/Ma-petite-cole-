@@ -16,8 +16,16 @@ class _TracingPageState extends State<TracingPage> {
     'Le zigzag': 'zigzag',
     'Le rond': 'circle',
     'Les ponts': 'arches',
+    'La boucle': 'loop',
+    'La spirale': 'spiral',
+    'Le carré': 'rectangle',
+    'La croix': 'cross',
     'La lettre A': 'letterA',
+    'La lettre B': 'letterB',
+    'La lettre C': 'letterC',
     'Le chiffre 1': 'number1',
+    'Le chiffre 2': 'number2',
+    'Le chiffre 3': 'number3',
   };
   String _selected = 'vertical';
   final _speech = SpeechService();
@@ -114,8 +122,16 @@ Path _guidePath(Size size, String pattern) {
     case 'zigzag': p.moveTo(w * .1, h * .7); p.lineTo(w * .3, h * .3); p.lineTo(w * .5, h * .7); p.lineTo(w * .7, h * .3); p.lineTo(w * .9, h * .7); break;
     case 'circle': p.addOval(Rect.fromCenter(center: Offset(w * .5, h * .5), width: w * .48, height: h * .62)); break;
     case 'arches': p.moveTo(w * .1, h * .68); p.quadraticBezierTo(w * .2, h * .18, w * .3, h * .68); p.quadraticBezierTo(w * .4, h * .18, w * .5, h * .68); p.quadraticBezierTo(w * .6, h * .18, w * .7, h * .68); p.quadraticBezierTo(w * .8, h * .18, w * .9, h * .68); break;
+    case 'loop': p.moveTo(w * .12, h * .55); p.cubicTo(w * .12, h * .12, w * .62, h * .12, w * .62, h * .55); p.cubicTo(w * .62, h * .9, w * .12, h * .9, w * .12, h * .55); p.cubicTo(w * .12, h * .25, w * .88, h * .25, w * .88, h * .55); break;
+    case 'spiral': p.moveTo(w * .5, h * .5); p.cubicTo(w * .38, h * .36, w * .24, h * .5, w * .34, h * .64); p.cubicTo(w * .48, h * .82, w * .72, h * .7, w * .7, h * .48); p.cubicTo(w * .68, h * .18, w * .28, h * .12, w * .18, h * .45); break;
+    case 'rectangle': p.addRect(Rect.fromCenter(center: Offset(w * .5, h * .5), width: w * .58, height: h * .58)); break;
+    case 'cross': p.moveTo(w * .5, h * .2); p.lineTo(w * .5, h * .8); p.moveTo(w * .2, h * .5); p.lineTo(w * .8, h * .5); break;
     case 'letterA': p.moveTo(w * .28, h * .8); p.lineTo(w * .5, h * .2); p.lineTo(w * .72, h * .8); p.moveTo(w * .37, h * .56); p.lineTo(w * .63, h * .56); break;
+    case 'letterB': p.moveTo(w * .35, h * .2); p.lineTo(w * .35, h * .8); p.lineTo(w * .58, h * .8); p.quadraticBezierTo(w * .86, h * .8, w * .72, h * .62); p.quadraticBezierTo(w * .68, h * .53, w * .35, h * .52); p.moveTo(w * .35, h * .52); p.lineTo(w * .58, h * .52); p.quadraticBezierTo(w * .84, h * .52, w * .72, h * .34); p.quadraticBezierTo(w * .68, h * .2, w * .35, h * .2); break;
+    case 'letterC': p.moveTo(w * .75, h * .28); p.cubicTo(w * .25, h * .02, w * .12, h * .82, w * .75, h * .72); break;
     case 'number1': p.moveTo(w * .38, h * .35); p.lineTo(w * .52, h * .2); p.lineTo(w * .52, h * .8); break;
+    case 'number2': p.moveTo(w * .25, h * .35); p.quadraticBezierTo(w * .5, h * .05, w * .75, h * .35); p.quadraticBezierTo(w * .8, h * .48, w * .25, h * .8); p.lineTo(w * .78, h * .8); break;
+    case 'number3': p.moveTo(w * .28, h * .28); p.quadraticBezierTo(w * .82, h * .08, w * .68, h * .42); p.quadraticBezierTo(w * .62, h * .5, w * .43, h * .5); p.quadraticBezierTo(w * .88, h * .48, w * .72, h * .75); p.quadraticBezierTo(w * .58, h * .92, w * .25, h * .75); break;
   }
   return p;
 }
