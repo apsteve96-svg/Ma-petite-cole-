@@ -4,7 +4,7 @@ class ActivityCatalog {
   const ActivityCatalog._();
   static const activities = <LearningActivity>[
     LearningActivity(id:'colors-01', title:'Les couleurs autour de moi', subtitle:'Reconnaître les couleurs', domain:'Éveil', emoji:'🎨', colorValue:0xFFF3E9FF, questions:[
-      ActivityQuestion(prompt:'Quelle couleur a une banane mûre ?', illustration:'banana', choices:['Bleu','Jaune','Violet'], correctIndex:1),
+      ActivityQuestion(prompt:'Quelle couleur a une banane mûre ?', illustration:'banana', choices:['Bleue','Jaune','Violette'], correctIndex:1, choiceIllustrations:['banana-blue','banana-yellow','banana-purple'], explanation:'Une banane mûre est généralement jaune. Bravo, tu as reconnu sa couleur !'),
       ActivityQuestion(prompt:'Quelle couleur voit-on sur une feuille de laitue ?', illustration:'leaf', choices:['Vert','Rose','Noir'], correctIndex:0),
       ActivityQuestion(prompt:'Quelle couleur paraît le ciel par beau temps ?', illustration:'sky', choices:['Orange','Bleu','Marron'], correctIndex:1),
     ]),
