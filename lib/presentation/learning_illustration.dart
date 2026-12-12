@@ -7,6 +7,7 @@ class LearningIllustration extends StatelessWidget {
   final String? name;
   final double height;
   static bool hasIllustration(String? name) => name != null && _art.containsKey(name);
+  static const String _fallbackArt = '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210"><circle cx="160" cy="105" r="72" fill="#E8E8FF" stroke="#6746B5" stroke-width="8"/><text x="160" y="155" font-size="130" font-weight="bold" text-anchor="middle" fill="#6746B5">?</text></svg>''';
   static const Map<String, String> _art = {
     'banana': '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210"><path d="M45 45 C85 150 190 190 278 95 L263 72 C194 135 111 112 75 34Z" fill="#FFD43B" stroke="#9B6B13" stroke-width="8" stroke-linejoin="round"/><path d="M43 43l24-12 13 12-7 13-20 3Z" fill="#76502A"/><path d="M260 72l19 18 10-18-17-12Z" fill="#76502A"/><path d="M95 88q70 70 143 37" fill="none" stroke="#FFF0A6" stroke-width="9" stroke-linecap="round"/></svg>''',
     'banana-blue': '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210"><path d="M72 35q-16 92 72 139q64 34 113-18q-45 13-72-17q-44-47-30-110q-45 37-83 6Z" fill="#399BE8" stroke="#1764A2" stroke-width="9" stroke-linejoin="round"/><path d="M150 28q8-17 25-10" stroke="#76502A" stroke-width="9" fill="none" stroke-linecap="round"/></svg>''',
@@ -96,6 +97,7 @@ class LearningIllustration extends StatelessWidget {
     'count-six': '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210"><g fill="#E85C5C"><circle cx="80" cy="65" r="25"/><circle cx="160" cy="65" r="25"/><circle cx="240" cy="65" r="25"/><circle cx="80" cy="145" r="25"/><circle cx="160" cy="145" r="25"/><circle cx="240" cy="145" r="25"/></g></svg>''',
     'spoon': '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210"><ellipse cx="105" cy="62" rx="34" ry="48" fill="#B9C8D0" stroke="#647789" stroke-width="8"/><path d="M105 105v80" stroke="#647789" stroke-width="16" stroke-linecap="round"/></svg>''',
     'comb': '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210"><rect x="48" y="55" width="224" height="55" rx="12" fill="#E85C5C" stroke="#963A3A" stroke-width="8"/><path d="M70 110v42m30-42v42m30-42v42m30-42v42m30-42v42m30-42v42m30-42v42" stroke="#963A3A" stroke-width="8" stroke-linecap="round"/></svg>''',
+    'ground': '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210"><path d="M20 145q65-28 130 0t150 0v50H20Z" fill="#E8C27A"/><path d="M35 160q50-18 100 0t100 0" fill="none" stroke="#B88A45" stroke-width="7" stroke-linecap="round"/><circle cx="85" cy="125" r="6" fill="#B88A45"/><circle cx="225" cy="120" r="7" fill="#B88A45"/></svg>''',
     'mud': '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210"><path d="M40 150q-15-60 45-65q25-55 80-20q45-30 80 20q50 20 30 75H55Z" fill="#98613B" stroke="#59351F" stroke-width="9"/><circle cx="110" cy="115" r="7" fill="#D7AE78"/><circle cx="205" cy="135" r="7" fill="#D7AE78"/></svg>''',
     'sleepy': '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210"><circle cx="160" cy="105" r="78" fill="#A7C9FF" stroke="#5277AF" stroke-width="8"/><path d="M112 88q18 15 36 0m24 0q18 15 36 0" fill="none" stroke="#345A89" stroke-width="9" stroke-linecap="round"/><path d="M130 145q30-20 60 0" fill="none" stroke="#345A89" stroke-width="8" stroke-linecap="round"/></svg>''',
     'digit-five': '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210"><text x="160" y="155" font-size="145" font-weight="bold" text-anchor="middle" fill="#287C72">5</text></svg>''',
@@ -141,7 +143,7 @@ class LearningIllustration extends StatelessWidget {
   };
   @override
   Widget build(BuildContext context) {
-    final svg = _art[name] ?? _art['sun']!;
+    final svg = _art[name] ?? _fallbackArt;
     return Container(height: height, width: double.infinity, padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(color: const Color(0xFFF5F8F4), borderRadius: BorderRadius.circular(24)),
       child: SvgPicture.string(svg, fit: BoxFit.contain, semanticsLabel: 'Illustration éducative'));
