@@ -22,6 +22,18 @@ Chaque ressource utilisée doit disposer des champs suivants :
 
 La documentation de projet indique une licence CC BY-SA 4.0 pour le livret concerné. Avant intégration, conserver une copie de la page de licence et vérifier que le fichier téléchargé correspond bien à cette édition. Toute adaptation doit respecter l'attribution, signaler les modifications et être partagée sous CC BY-SA 4.0. Ne pas supposer que cette licence couvre automatiquement les autres livrets ou médias du site.
 
+### IFADEM / INFRE Bénin — Livret 2 Maternelle (2e édition, 2023)
+
+La page de droits du PDF indique explicitement CC BY-SA 4.0. Attribution à conserver : IFADEM, INFRE Bénin et les auteurs listés dans le livret, « Livret 2 Maternelle — Consolider, à la maternelle, les capacités des animateurs(trices) à la gestion des activités libres et des activités en atelier », 2e édition, 2023. Les adaptations doivent mentionner les modifications et être distribuées sous la même licence. Les nouveaux exercices de tracé de l'application sont des créations originales inspirées des compétences et de l'organisation en ateliers décrites dans ce livret ; ils ne reproduisent pas ses pages.
+
+Source : https://www.infre-benin.org/repertoire-download.html?file=files%2FINFRE%2Fbiblio%2FLivret+2+IFADEM+Maternelle+Be%CC%81nin+v230124-1+%5Bweb%5D.pdf
+
+### Cahier d'activités Maternelle 2 — MEMP (2018)
+
+La Bibliographie numérique nationale confirme le titre, l'éditeur MEMP, l'année 2018 et les 110 pages du cahier « prélecture, graphisme, pré-mathématique ». Aucune licence de redistribution n'est affichée dans la notice consultée : ne pas incorporer les pages, illustrations ou corrigés tant que les droits de reproduction/adaptation ne sont pas établis. Utiliser la notice pour identifier les domaines et produire des exercices originaux.
+
+Source : https://bibliographie.bnb.bj/resources/book_details/7459/
+
 ### Papilumo — Moyenne section
 
 À utiliser comme référence de repérage pédagogique tant qu'une autorisation explicite de reproduction et d'intégration dans une application n'est pas établie. Ne pas copier les fiches, illustrations, textes ou médias protégés. Créer des activités originales à partir des compétences générales du programme.
