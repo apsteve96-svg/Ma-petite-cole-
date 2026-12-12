@@ -13,62 +13,75 @@ class _TracingPageState extends State<TracingPage> {
     'Ligne horizontale': 'horizontal',
     'Ligne oblique': 'diagonal',
     'La vague': 'wave',
-    'Le zigzag': 'zigzag',
     'Le rond': 'circle',
-    'Les ponts': 'arches',
-    'La boucle': 'loop',
-    'La spirale': 'spiral',
-    'Le carré': 'rectangle',
-    'La croix': 'cross',
-    'La lettre A': 'letterA',
-    'La lettre B': 'letterB',
-    'La lettre C': 'letterC',
-    'La lettre D': 'letterD',
-    'La lettre E': 'letterE',
-    'La lettre F': 'letterF',
-    'La lettre G': 'letterG',
-    'La lettre H': 'letterH',
-    'La lettre I': 'letterI',
-    'La lettre J': 'letterJ',
-    'La lettre K': 'letterK',
-    'La lettre L': 'letterL',
-    'La lettre M': 'letterM',
-    'La lettre N': 'letterN',
-    'La lettre O': 'letterO',
-    'La lettre P': 'letterP',
-    'La lettre Q': 'letterQ',
-    'La lettre R': 'letterR',
-    'La lettre S': 'letterS',
-    'La lettre T': 'letterT',
-    'La lettre U': 'letterU',
-    'La lettre V': 'letterV',
-    'La lettre W': 'letterW',
-    'La lettre X': 'letterX',
-    'La lettre Y': 'letterY',
-    'La lettre Z': 'letterZ',
-    'Le chiffre 0': 'number0',
-    'Le chiffre 1': 'number1',
-    'Le chiffre 2': 'number2',
-    'Le chiffre 3': 'number3',
-    'Le chiffre 4': 'number4',
-    'Le chiffre 5': 'number5',
-    'Le chiffre 6': 'number6',
-    'Le chiffre 7': 'number7',
-    'Le chiffre 8': 'number8',
-    'Le chiffre 9': 'number9',
+    'Lettre A': 'letterA',
+    'Lettre B': 'letterB',
+    'Lettre C': 'letterC',
+    'Lettre D': 'letterD',
+    'Lettre E': 'letterE',
+    'Lettre F': 'letterF',
+    'Lettre G': 'letterG',
+    'Lettre H': 'letterH',
+    'Lettre I': 'letterI',
+    'Lettre J': 'letterJ',
+    'Lettre K': 'letterK',
+    'Lettre L': 'letterL',
+    'Lettre M': 'letterM',
+    'Lettre N': 'letterN',
+    'Lettre O': 'letterO',
+    'Lettre P': 'letterP',
+    'Lettre Q': 'letterQ',
+    'Lettre R': 'letterR',
+    'Lettre S': 'letterS',
+    'Lettre T': 'letterT',
+    'Lettre U': 'letterU',
+    'Lettre V': 'letterV',
+    'Lettre W': 'letterW',
+    'Lettre X': 'letterX',
+    'Lettre Y': 'letterY',
+    'Lettre Z': 'letterZ',
+    'Chiffre 0': 'number0',
+    'Chiffre 1': 'number1',
+    'Chiffre 2': 'number2',
+    'Chiffre 3': 'number3',
+    'Chiffre 4': 'number4',
+    'Chiffre 5': 'number5',
+    'Chiffre 6': 'number6',
+    'Chiffre 7': 'number7',
+    'Chiffre 8': 'number8',
+    'Chiffre 9': 'number9',
   };
-  String _selected = 'vertical';
+  int _patternIndex = 0;
+  String get _selected => _patterns.values.elementAt(_patternIndex);
   final _speech = SpeechService();
   String? _feedback;
   int _attempt = 0;
   @override void initState() { super.initState(); WidgetsBinding.instance.addPostFrameCallback((_) => _sayInstruction()); }
   @override void dispose() { _speech.dispose(); super.dispose(); }
-  String get _label => _patterns.entries.firstWhere((e) => e.value == _selected).key;
+  String get _label => _patterns.keys.elementAt(_patternIndex);
   Future<void> _sayInstruction() async { await _speech.speak('Lucia, trace avec ton doigt : ' + _label + '. Commence au point vert et suis le chemin. Pour une lettre en plusieurs traits, lève ton doigt puis recommence au point vert suivant.'); }
   void _onResult(double ratio) {
-    final good = ratio >= 0.48;
-    setState(() => _feedback = good ? 'Bravo Lucia ! Tu as bien suivi le chemin ! 🌟' : 'Très bien, recommence doucement. Tu peux suivre les pointillés !');
-    _speech.speak(good ? 'Bravo Lucia ! Tu as bien suivi le chemin !' : 'C’est bien d’essayer. Recommence doucement, tu vas y arriver !');
+    setState(() => _feedback = 'Bravo ! 🌟 On passe au tracé suivant.');
+    _speech.speak('Bravo Lucia ! Tu as réussi. Passons au tracé suivant.');
+    if (_patternIndex < _patterns.length - 1) {
+      Future.delayed(const Duration(milliseconds: 1400), () {
+        if (!mounted || _feedback == null) return;
+        setState(() { _patternIndex++; _feedback = null; _attempt++; });
+        _sayInstruction();
+      });
+    } else {
+      setState(() => _feedback = 'Félicitations ! Tu as terminé tous les tracés ! 🎉');
+      _speech.speak('Félicitations ! Tu as terminé tous les tracés !');
+    }
+  }
+
+  void _nextPattern() {
+    if (_patternIndex >= _patterns.length - 1) {
+      setState(() { _patternIndex = 0; _attempt++; _feedback = null; });
+    } else {
+      setState(() { _patternIndex++; _attempt++; _feedback = null; });
+    }
+    _sayInstruction();
   }
   @override Widget build(BuildContext context) {
     return Scaffold(
@@ -76,23 +89,29 @@ class _TracingPageState extends State<TracingPage> {
       body: SafeArea(child: ListView(padding: const EdgeInsets.all(18), children: [
         const Text('Je prépare ma main à écrire', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900)),
         const SizedBox(height: 8),
-        const Text('Choisis un tracé, puis suis les pointillés avec ton doigt. Pour une lettre en plusieurs traits, lève ton doigt à la fin de chaque trait et repars du point vert suivant. Tu peux recommencer autant de fois que tu veux.'),
+        const Text('Suis les pointillés avec ton doigt. Les tracés se suivent automatiquement, de A à Z puis de 0 à 9.'),
         const SizedBox(height: 18),
-        DropdownButtonFormField<String>(
-          value: _selected,
-          decoration: const InputDecoration(labelText: 'Mon tracé', border: OutlineInputBorder()),
-          items: _patterns.entries.map((e) => DropdownMenuItem(value: e.value, child: Text(e.key))).toList(),
-          onChanged: (value) { if (value == null) return; setState(() { _selected = value; _feedback = null; }); _sayInstruction(); },
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(_label, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w900)),
+            Text('${_patternIndex + 1} / ${_patterns.length}', style: const TextStyle(fontWeight: FontWeight.w700, color: Color(0xFF68736E))),
+          ],
         ),
+        const SizedBox(height: 14),
         const SizedBox(height: 14),
         Row(children: const [Icon(Icons.circle, color: Colors.green, size: 13), SizedBox(width: 5), Text('Départ'), SizedBox(width: 18), Icon(Icons.flag_rounded, color: Colors.red, size: 16), SizedBox(width: 5), Text('Arrivée'), SizedBox(width: 18), Icon(Icons.circle, color: Color(0xFFE6A12A), size: 13), SizedBox(width: 5), Text('Fin d’un trait')]),
         const SizedBox(height: 10),
         _TraceCanvas(key: ValueKey('$_selected-$_attempt'), pattern: _selected, onResult: _onResult),
         if (_feedback != null) Padding(padding: const EdgeInsets.only(top: 14), child: Text(_feedback!, textAlign: TextAlign.center, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800))),
         const SizedBox(height: 14),
-        OutlinedButton.icon(onPressed: () => setState(() { _feedback = null; _attempt++; }), icon: const Icon(Icons.refresh_rounded), label: const Text('Recommencer')),
+        Row(children: [
+          Expanded(child: OutlinedButton.icon(onPressed: () => setState(() { _feedback = null; _attempt++; }), icon: const Icon(Icons.refresh_rounded), label: const Text('Recommencer'))),
+          const SizedBox(width: 10),
+          Expanded(child: FilledButton.icon(onPressed: _nextPattern, icon: const Icon(Icons.arrow_forward_rounded), label: const Text('Suivant'))),
+        ]),
         const SizedBox(height: 8),
-        const Text('Ces exercices numériques sont des créations originales inspirées des compétences de pré-écriture : traits, courbes, vagues, zigzags et premiers tracés de lettres et de chiffres.', style: TextStyle(color: Color(0xFF68736E), fontSize: 12, height: 1.5)),
+        const Text('Atelier de tracé : 5 gestes préparatoires, les 26 lettres et les 10 chiffres.', style: TextStyle(color: Color(0xFF68736E), fontSize: 12, height: 1.5)),
       ])),
     );
   }
@@ -112,7 +131,7 @@ class _TraceCanvasState extends State<_TraceCanvas> {
 
   void _start(DragStartDetails details, Size size) {
     if (_finished) return;
-    setState(() => _activeStroke = <Offset>[details.localPosition]);
+    setState(() { if (_activeStroke.isEmpty) _activeStroke = <Offset>[details.localPosition]; });
   }
 
   void _update(DragUpdateDetails details, Size size) {
@@ -154,7 +173,7 @@ class _TraceCanvasState extends State<_TraceCanvas> {
     }
     if (guideSamples.isEmpty || userSamples.isEmpty) return;
 
-    final tolerance = math.max(28.0, size.shortestSide * 0.12);
+    final tolerance = math.max(38.0, size.shortestSide * 0.16);
     var coveredGuide = 0;
     for (final target in guideSamples) {
       var nearest = double.infinity;
@@ -178,7 +197,7 @@ class _TraceCanvasState extends State<_TraceCanvas> {
     final score = coverage * 0.65 + precision * 0.35;
     // A glyph is validated only when the full guide is covered. If it has
     // several strokes, the child can lift the finger and trace the next one.
-    if (coverage >= 0.76 && precision >= 0.55) {
+    if (coverage >= 0.58 && precision >= 0.32) {
       setState(() => _finished = true);
       widget.onResult(score);
     }
@@ -199,6 +218,7 @@ class _TraceCanvasState extends State<_TraceCanvas> {
           final size = Size(constraints.maxWidth, 270);
           return GestureDetector(
             behavior: HitTestBehavior.opaque,
+            onPanDown: (details) => _start(DragStartDetails(localPosition: details.localPosition), size),
             onPanStart: (details) => _start(details, size),
             onPanUpdate: (details) => _update(details, size),
             onPanEnd: (details) => _end(details, size),
