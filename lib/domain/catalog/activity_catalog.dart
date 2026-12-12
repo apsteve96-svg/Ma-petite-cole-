@@ -5,23 +5,23 @@ class ActivityCatalog {
   static const activities = <LearningActivity>[
     LearningActivity(id:'colors-01', title:'Les couleurs autour de moi', subtitle:'Reconnaître les couleurs', domain:'Éveil', emoji:'🎨', colorValue:0xFFF3E9FF, questions:[
       ActivityQuestion(prompt:'Quelle couleur a une banane mûre ?', illustration:'banana', choices:['Bleue','Jaune','Violette'], correctIndex:1, choiceIllustrations:['banana-blue','banana-yellow','banana-purple'], explanation:'Une banane mûre est généralement jaune. Bravo, tu as reconnu sa couleur !'),
-      ActivityQuestion(prompt:'Quelle couleur voit-on sur une feuille de laitue ?', illustration:'leaf', choices:['Vert','Rose','Noir'], correctIndex:0),
-      ActivityQuestion(prompt:'Quelle couleur paraît le ciel par beau temps ?', illustration:'sky', choices:['Orange','Bleu','Marron'], correctIndex:1),
+      ActivityQuestion(prompt:'Quelle couleur voit-on sur une feuille de laitue ?', illustration:'leaf', choices:['Vert','Rose','Noir'], correctIndex:0, choiceIllustrations:['color-green','color-pink','color-black'], explanation:'La laitue est verte. Regarde la belle couleur verte !'),
+      ActivityQuestion(prompt:'Quelle couleur paraît le ciel par beau temps ?', illustration:'sky', choices:['Orange','Bleu','Marron'], correctIndex:1, choiceIllustrations:['color-orange','color-blue','color-brown'], explanation:'Quand il fait beau, le ciel paraît souvent bleu.'),
     ]),
     LearningActivity(id:'counting-01', title:'Je compte les objets', subtitle:'Compter de 1 à 5', domain:'Mathématiques', emoji:'🔢', colorValue:0xFFFFEEDB, questions:[
-      ActivityQuestion(prompt:'Combien de mangues vois-tu ? 🥭 🥭', illustration:'mango', choices:['1','2','3'], correctIndex:1),
-      ActivityQuestion(prompt:'Combien de poissons vois-tu ? 🐟 🐟 🐟', illustration:'fish', choices:['2','3','4'], correctIndex:1),
+      ActivityQuestion(prompt:'Combien de mangues vois-tu ?', illustration:'mango', choices:['1','2','3'], correctIndex:1, choiceIllustrations:['count-one','count-two','count-three'], explanation:'Comptons ensemble : une mangue, deux mangues. Il y en a deux !'),
+      ActivityQuestion(prompt:'Combien de poissons vois-tu ?', illustration:'fish', choices:['2','3','4'], correctIndex:1, choiceIllustrations:['count-two','count-three','count-four'], explanation:'Un, deux, trois ! Il y a trois poissons.'),
       ActivityQuestion(prompt:'Deux doigts et un doigt font combien ?', illustration:'hands', choices:['2','3','4'], correctIndex:1),
     ]),
     LearningActivity(id:'shapes-01', title:'Les formes', subtitle:'Observer et reconnaître', domain:'Mathématiques', emoji:'🔺', colorValue:0xFFE7F2FF, questions:[
-      ActivityQuestion(prompt:'Quelle forme a trois côtés ?', illustration:'triangle', choices:['Cercle','Triangle','Carré'], correctIndex:1),
+      ActivityQuestion(prompt:'Quelle forme a trois côtés ?', illustration:'triangle', choices:['Cercle','Triangle','Carré'], correctIndex:1, choiceIllustrations:['circle','triangle','square'], explanation:'Le triangle a trois côtés. Suis ses trois côtés avec ton doigt !'),
       ActivityQuestion(prompt:'Quelle forme ressemble à une roue ?', illustration:'circle', choices:['Cercle','Rectangle','Triangle'], correctIndex:0),
       ActivityQuestion(prompt:'Combien de côtés a un carré ?', illustration:'square', choices:['3','4','5'], correctIndex:1),
     ]),
     LearningActivity(id:'nature-01', title:'Les animaux', subtitle:'Découvrir les animaux', domain:'Découverte du monde', emoji:'🐘', colorValue:0xFFE5F4E7, questions:[
-      ActivityQuestion(prompt:'Quel animal donne du lait ?', illustration:'cow', choices:['La vache','Le papillon','Le poisson'], correctIndex:0),
-      ActivityQuestion(prompt:'Quel animal a une trompe ?', illustration:'elephant', choices:['Le chat','L’éléphant','La poule'], correctIndex:1),
-      ActivityQuestion(prompt:'Quel animal vit dans l’eau ?', illustration:'fish', choices:['Le poisson','Le mouton','Le cheval'], correctIndex:0),
+      ActivityQuestion(prompt:'Quel animal donne du lait ?', illustration:'cow', choices:['La vache','Le papillon','Le poisson'], correctIndex:0, choiceIllustrations:['cow','butterfly','fish'], explanation:'La vache donne du lait. Meuh !'),
+      ActivityQuestion(prompt:'Quel animal a une trompe ?', illustration:'elephant', choices:['Le chat','L’éléphant','La poule'], correctIndex:1, choiceIllustrations:['cat','elephant','cow'], explanation:'C’est l’éléphant qui a une grande trompe !'),
+      ActivityQuestion(prompt:'Quel animal vit dans l’eau ?', illustration:'fish', choices:['Le poisson','Le mouton','Le cheval'], correctIndex:0, choiceIllustrations:['fish','cow','elephant'], explanation:'Le poisson vit dans l’eau et nage avec ses nageoires.'),
     ]),
     LearningActivity(id:'daily-life-01', title:'Les bons gestes', subtitle:'Prendre soin de soi', domain:'Vie quotidienne', emoji:'🧼', colorValue:0xFFFFE8E8, questions:[
       ActivityQuestion(prompt:'Que faut-il faire avant de manger ?', illustration:'soap', choices:['Se laver les mains','Jouer dans la boue','Toucher le sol'], correctIndex:0),
@@ -62,6 +62,26 @@ class ActivityCatalog {
       ActivityQuestion(prompt:'Quand faut-il se brosser les dents ?', illustration:'toothbrush', choices:['Le matin et le soir','Une fois par semaine','Jamais'], correctIndex:0),
       ActivityQuestion(prompt:'Que fait-on après être allé aux toilettes ?', illustration:'hands', choices:['On se lave les mains','On court sans rien faire','On mange'], correctIndex:0),
       ActivityQuestion(prompt:'Quel geste aide à rester propre ?', illustration:'bath', choices:['Prendre un bain ou une douche','Garder les mains sales','Ne jamais changer de vêtements'], correctIndex:0),
+    ]),
+    LearningActivity(id:'emotions-01', title:'Je reconnais les émotions', subtitle:'Comprendre les expressions du visage', domain:'Émotions et vie sociale', emoji:'😊', colorValue:0xFFFFE8EF, questions:[
+      ActivityQuestion(prompt:'Quel visage montre la joie ?', illustration:'emotion-happy', choices:['Content','Triste','Étonné'], correctIndex:0, choiceIllustrations:['emotion-happy','emotion-sad','emotion-surprised'], explanation:'Ce visage sourit. Il est content et joyeux !'),
+      ActivityQuestion(prompt:'Quel visage semble triste ?', illustration:'emotion-sad', choices:['Content','Triste','Surpris'], correctIndex:1, choiceIllustrations:['emotion-happy','emotion-sad','emotion-surprised'], explanation:'Quand on est triste, on peut avoir envie de pleurer. On peut en parler à un adulte.'),
+      ActivityQuestion(prompt:'Que peux-tu faire si un ami est triste ?', illustration:'hands', choices:['Le consoler','Se moquer de lui','Le pousser'], correctIndex:0, explanation:'Tu peux lui parler doucement, lui demander ce qui ne va pas et prévenir un adulte si besoin.'),
+    ]),
+    LearningActivity(id:'transport-01', title:'Je découvre les transports', subtitle:'Reconnaître les moyens de déplacement', domain:'Découverte du monde', emoji:'🚌', colorValue:0xFFE7F2FF, questions:[
+      ActivityQuestion(prompt:'Quel véhicule transporte beaucoup de passagers ?', illustration:'vehicle-bus', choices:['Le bus','Le vélo','La brouette'], correctIndex:0, choiceIllustrations:['vehicle-bus','vehicle-bike','vehicle-car'], explanation:'Le bus peut transporter plusieurs personnes.'),
+      ActivityQuestion(prompt:'Quel véhicule avance avec des pédales ?', illustration:'vehicle-bike', choices:['La voiture','Le vélo','Le bateau'], correctIndex:1, choiceIllustrations:['vehicle-car','vehicle-bike','vehicle-bus'], explanation:'On pédale avec les jambes pour faire avancer le vélo.'),
+      ActivityQuestion(prompt:'Dans quoi peut-on voyager sur la route avec sa famille ?', illustration:'vehicle-car', choices:['Une voiture','Un avion','Un bateau'], correctIndex:0, choiceIllustrations:['vehicle-car','vehicle-bus','vehicle-bike'], explanation:'La voiture roule sur la route. En voiture, on attache sa ceinture !'),
+    ]),
+    LearningActivity(id:'weather-01', title:'Le temps qu’il fait', subtitle:'Observer le soleil, les nuages et la pluie', domain:'Découverte du monde', emoji:'🌦️', colorValue:0xFFFFF0D9, questions:[
+      ActivityQuestion(prompt:'Que voit-on dans le ciel quand il fait beau ?', illustration:'sun', choices:['Le soleil','La pluie','La nuit'], correctIndex:0, choiceIllustrations:['sun','weather-rain','weather-cloud'], explanation:'Le soleil éclaire et réchauffe la journée.'),
+      ActivityQuestion(prompt:'Que peut-on utiliser quand il pleut ?', illustration:'weather-rain', choices:['Un parapluie','Des lunettes de soleil','Un éventail'], correctIndex:0, explanation:'Le parapluie nous aide à rester au sec sous la pluie.'),
+      ActivityQuestion(prompt:'Quel dessin montre un nuage ?', illustration:'weather-cloud', choices:['Le nuage','La voiture','La maison'], correctIndex:0, choiceIllustrations:['weather-cloud','vehicle-car','house'], explanation:'Le nuage flotte dans le ciel.'),
+    ]),
+    LearningActivity(id:'places-01', title:'Les lieux de mon quartier', subtitle:'Découvrir les lieux utiles', domain:'Vie quotidienne', emoji:'🏫', colorValue:0xFFE5F4E7, questions:[
+      ActivityQuestion(prompt:'Où va-t-on pour apprendre avec un enseignant ?', illustration:'school', choices:['À l’école','Au marché','À la plage'], correctIndex:0, choiceIllustrations:['school','market','house'], explanation:'À l’école, on apprend, on joue et on découvre de nouvelles choses.'),
+      ActivityQuestion(prompt:'Où achète-t-on des fruits et des légumes ?', illustration:'market', choices:['Au marché','À l’école','À la maison'], correctIndex:0, choiceIllustrations:['market','school','house'], explanation:'Au marché, on peut acheter des fruits et des légumes.'),
+      ActivityQuestion(prompt:'Dans quel lieu habite-t-on avec sa famille ?', illustration:'house', choices:['La maison','Le marché','L’école'], correctIndex:0, choiceIllustrations:['house','market','school'], explanation:'La maison est un lieu où l’on vit et où l’on se repose.'),
     ]),
   ];
   static LearningActivity? byId(String id) {
