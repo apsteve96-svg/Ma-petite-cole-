@@ -100,7 +100,7 @@ class _LearningHomePageState extends State<LearningHomePage> {
                           ),
                         ),
                         IconButton(
-                          tooltip: 'Espace parent',
+                          tooltip: 'Espace de Lucia',
                           onPressed: () => _parentNotice(context),
                           icon: const Icon(Icons.family_restroom_rounded),
                         ),
@@ -131,7 +131,7 @@ class _LearningHomePageState extends State<LearningHomePage> {
                           ),
                           const SizedBox(height: 10),
                           const Text(
-                            'Bonjour, petit explorateur !',
+                            'Bonjour Lucia !',
                             style: TextStyle(
                               color: Colors.white,
                               fontSize: 23,
@@ -141,7 +141,7 @@ class _LearningHomePageState extends State<LearningHomePage> {
                           ),
                           const SizedBox(height: 8),
                           const Text(
-                            'Choisis une activité et amuse-toi à apprendre.',
+                            'Aujourd’hui, on apprend en s’amusant !',
                             style: TextStyle(color: Colors.white),
                           ),
                           const SizedBox(height: 18),
