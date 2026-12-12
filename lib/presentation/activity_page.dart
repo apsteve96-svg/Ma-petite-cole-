@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../data/progress_repository.dart';
 import '../domain/models/learning_activity.dart';
+import '../services/speech_service.dart';
 
 class ActivityPage extends StatefulWidget {
   const ActivityPage({required this.activity, required this.progressRepository, super.key});
@@ -16,6 +17,15 @@ class _ActivityPageState extends State<ActivityPage> {
   bool _answered = false;
   bool _saving = false;
   int _correctAnswers = 0;
+  final _speech = SpeechService();
+
+  @override
+  void dispose() {
+    _speech.dispose();
+    super.dispose();
+  }
+
+  Future<void> _speakQuestion() => _speech.speak(_question.prompt);
   ActivityQuestion get _question => widget.activity.questions[_questionIndex];
   bool get _isLast => _questionIndex == widget.activity.questions.length - 1;
 
@@ -54,7 +64,7 @@ class _ActivityPageState extends State<ActivityPage> {
   Widget build(BuildContext context) {
     final progress = (_questionIndex + 1) / widget.activity.questions.length;
     return Scaffold(
-      appBar: AppBar(title: Text(widget.activity.title)),
+      appBar: AppBar(title: Text(widget.activity.title), actions: [IconButton(tooltip: 'Écouter la consigne', onPressed: _speakQuestion, icon: const Icon(Icons.volume_up_rounded))]),
       body: SafeArea(child: Padding(padding: const EdgeInsets.all(20), child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
