@@ -4,7 +4,7 @@ Application Android privée pour accompagner Lucia (4 ans, bientôt 5) dans ses 
 
 ## Fonctionnalités actuelles
 
-- Catalogue embarqué de 12 activités en français.
+- Catalogue embarqué de 24 activités et 72 questions en français.
 - Découverte des couleurs, des nombres, des formes, des lettres, du corps, des animaux, des fruits, de l'hygiène et des suites logiques.
 - Exercices courts avec correction immédiate et récompense en étoiles.
 - Lecture des consignes par la synthèse vocale française disponible sur Android.
