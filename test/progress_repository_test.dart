@@ -29,7 +29,7 @@ void main() {
     test('rejects a score outside the star range', () async {
       final repository = ProgressRepository();
       expect(
-        () => repository.saveResult(activityId: 'colors-01', stars: 4),
+        () async => repository.saveResult(activityId: 'colors-01', stars: 4),
         throwsArgumentError,
       );
     });
