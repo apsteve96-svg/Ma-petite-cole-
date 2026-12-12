@@ -37,7 +37,7 @@ class _ManipulationPageState extends State<ManipulationPage> {
   _SortRound get _round => _rounds[_roundIndex];
   @override void initState() { super.initState(); WidgetsBinding.instance.addPostFrameCallback((_) => _say(_round.instruction)); }
   @override void dispose() { _speech.dispose(); super.dispose(); }
-  Future<void> _say(String text) => _speech.speak(text);
+  Future<void> _say(String text) async { await _speech.speak(text); }
   void _drop(String id, String group) {
     if (_sorted.contains(id) || _finished) return;
     final item = _round.items.firstWhere((element) => element.id == id);
