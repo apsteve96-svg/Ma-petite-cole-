@@ -40,7 +40,7 @@ class LearningIllustration extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final svg = _art[name] ?? _art['sun']!;
-    return Container(height: 190, width: double.infinity, padding: const EdgeInsets.all(12),
+    return Container(height: height, width: double.infinity, padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(color: const Color(0xFFF5F8F4), borderRadius: BorderRadius.circular(24)),
       child: SvgPicture.string(svg, fit: BoxFit.contain, semanticsLabel: 'Illustration éducative'));
   }
