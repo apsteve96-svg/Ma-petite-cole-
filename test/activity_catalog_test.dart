@@ -40,6 +40,13 @@ void main() {
         }
       }
     });
+    test('every question has an illustration', () {
+      for (final activity in ActivityCatalog.activities) {
+        for (final question in activity.questions) {
+          expect(question.illustration, isNotNull, reason: 'Missing main illustration: ${activity.id} — ${question.prompt}');
+        }
+      }
+    });
     test('every question illustration is bundled', () {
       for (final activity in ActivityCatalog.activities) {
         for (final question in activity.questions) {
