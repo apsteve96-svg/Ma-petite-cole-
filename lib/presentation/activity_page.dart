@@ -33,7 +33,10 @@ class _ActivityPageState extends State<ActivityPage> {
       ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('La voix française n’est pas disponible. Active une voix française dans les paramètres de synthèse vocale Android.')));
     }
   }
-  Future<void> _speakQuestion() => _speakText(_question.prompt);
+  Future<void> _speakQuestion() {
+    final choices = _question.choices.asMap().entries.map((entry) => 'Choix ${entry.key + 1} : ${entry.value}.').join(' ');
+    return _speakText('${_question.prompt} $choices');
+  }
 
   Future<void> _answer(int index) async {
     if (_answered) return;
