@@ -22,6 +22,7 @@ class _TracingPageState extends State<TracingPage> {
   String _selected = 'vertical';
   final _speech = SpeechService();
   String? _feedback;
+  int _attempt = 0;
   @override void initState() { super.initState(); WidgetsBinding.instance.addPostFrameCallback((_) => _sayInstruction()); }
   @override void dispose() { _speech.dispose(); super.dispose(); }
   String get _label => _patterns.entries.firstWhere((e) => e.value == _selected).key;
@@ -48,10 +49,10 @@ class _TracingPageState extends State<TracingPage> {
         const SizedBox(height: 14),
         Row(children: const [Icon(Icons.circle, color: Colors.green, size: 13), SizedBox(width: 5), Text('Départ'), SizedBox(width: 18), Icon(Icons.flag_rounded, color: Colors.red, size: 16), SizedBox(width: 5), Text('Arrivée')]),
         const SizedBox(height: 10),
-        _TraceCanvas(key: ValueKey(_selected), pattern: _selected, onResult: _onResult),
+        _TraceCanvas(key: ValueKey('$_selected-$_attempt'), pattern: _selected, onResult: _onResult),
         if (_feedback != null) Padding(padding: const EdgeInsets.only(top: 14), child: Text(_feedback!, textAlign: TextAlign.center, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w800))),
         const SizedBox(height: 14),
-        OutlinedButton.icon(onPressed: () => setState(() => _feedback = null), icon: const Icon(Icons.refresh_rounded), label: const Text('Recommencer')),
+        OutlinedButton.icon(onPressed: () => setState(() { _feedback = null; _attempt++; }), icon: const Icon(Icons.refresh_rounded), label: const Text('Recommencer')),
         const SizedBox(height: 8),
         const Text('Ces exercices numériques sont des créations originales inspirées des compétences de pré-écriture : traits, courbes, vagues, zigzags et premiers tracés de lettres et de chiffres.', style: TextStyle(color: Color(0xFF68736E), fontSize: 12, height: 1.5)),
       ])),
