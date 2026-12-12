@@ -5,9 +5,14 @@ import 'package:ma_petite_ecole/presentation/learning_illustration.dart';
 void main() {
   group('ActivityCatalog', () {
     test('catalog contains the expanded learning programme', () {
-      expect(ActivityCatalog.activities.length, greaterThanOrEqualTo(21));
-      expect(ActivityCatalog.activities.fold<int>(0, (sum, activity) => sum + activity.questions.length), greaterThanOrEqualTo(63));
+      expect(ActivityCatalog.activities.length, greaterThanOrEqualTo(24));
+      expect(ActivityCatalog.activities.fold<int>(0, (sum, activity) => sum + activity.questions.length), greaterThanOrEqualTo(72));
       expect(ActivityCatalog.byId('story-garden-01')?.questions.every((question) => question.story != null), isTrue);
+    });
+    test('new alphabet and story lessons are present', () {
+      expect(ActivityCatalog.byId('alphabet-03'), isNotNull);
+      expect(ActivityCatalog.byId('story-market-01')?.questions.first.story, contains('marché'));
+      expect(ActivityCatalog.byId('story-rain-01')?.questions.first.story, contains('Amina'));
     });
     test('activity identifiers are unique', () {
       final ids = ActivityCatalog.activities.map((activity) => activity.id).toList();
