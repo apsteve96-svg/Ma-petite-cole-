@@ -26,6 +26,10 @@ jobs:
           if [ ! -d android ]; then
             flutter create --platforms=android --project-name ma_petite_ecole .
           fi
+          # flutter create generates a sample widget test that does not belong to this app.
+          if ! git ls-files --error-unmatch test/widget_test.dart >/dev/null 2>&1; then
+            rm -f test/widget_test.dart
+          fi
       - name: Install dependencies
         run: flutter pub get
       - name: Analyze Dart code
