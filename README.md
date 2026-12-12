@@ -1,26 +1,23 @@
-# Ma Petite École
+# Ma Petite École — Lucia
 
-Application éducative Android conçue au Bénin, d'abord pour les enfants de Maternelle 2 (environ 4–5 ans), avec une extension prévue vers les autres niveaux de maternelle et le primaire.
+Application éducative Android privée, conçue pour accompagner Lucia dans ses apprentissages à la maison.
 
-## Objectifs du produit
+## Périmètre actuel
 
-- Proposer des apprentissages adaptés à l'âge, progressifs et ludiques.
-- Fonctionner hors connexion pour les activités déjà téléchargées.
-- Donner aux parents et aux enseignants un suivi compréhensible des progrès.
-- Permettre à une équipe éditoriale de créer, réviser et publier des activités.
-- Protéger les données et la vie privée des enfants dès la conception.
+- Une seule enfant : Lucia.
+- Niveau de départ : Maternelle 2 (environ 4–5 ans).
+- Utilisation familiale privée, sans comptes publics ni espace enseignant.
+- Fonctionnement hors ligne, sans serveur ni abonnement.
+- Progression enregistrée localement sur l'appareil avec les étoiles et les activités terminées.
+- Activités courtes, ludiques et en français.
 
-## Architecture cible
+## Coût et confidentialité
 
-- **Application Android :** Flutter / Dart.
-- **Backend :** API et base PostgreSQL (choix de déploiement à valider avant activation).
-- **Contenus :** catalogue versionné d'activités, médias et métadonnées de licence.
-- **Administration :** interface web séparée, avec rôles et journalisation.
-- **Hors-ligne :** stockage local, synchronisation différée et gestion des conflits.
+Le projet est conçu pour fonctionner sans dépense récurrente : aucune base de données hébergée, aucun abonnement, aucune API payante et aucune publicité. Les progrès restent sur l'appareil. Il est recommandé de conserver une sauvegarde de l'appareil pour éviter de perdre les données locales.
 
-Aucun secret, mot de passe ou clé privée ne doit être commité dans ce dépôt.
+Aucun mot de passe, secret ou clé privée ne doit être commité dans ce dépôt.
 
-## Démarrage local
+## Démarrage
 
 Prérequis : Flutter stable et Android SDK.
 
@@ -33,11 +30,5 @@ flutter run
 
 ## État du projet
 
-Le dépôt vient d'être initialisé. Les fonctionnalités ne sont considérées prêtes pour la production qu'après implémentation, tests automatisés, essais sur appareils Android et validation des contenus.
+Les fonctionnalités ne sont considérées prêtes pour un usage fiable qu'après réussite des tests automatisés, essais sur appareil Android et vérification de la sauvegarde locale.
 
-## Documentation
-
-- [Spécification produit](docs/PRODUCT_SPEC.md)
-- [Architecture technique](docs/ARCHITECTURE.md)
-- [Politique des ressources et licences](docs/CONTENT_LICENSING.md)
-- [Plan de qualité et sécurité](docs/QUALITY_AND_SECURITY.md)
