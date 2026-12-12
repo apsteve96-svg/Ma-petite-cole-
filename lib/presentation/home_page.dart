@@ -203,15 +203,25 @@ class _LearningHomePageState extends State<LearningHomePage> {
     );
   }
 
-  static void _parentNotice(BuildContext context) {
+  void _parentNotice(BuildContext context) {
     showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Espace parent'),
-        content: const Text(
-          'Les activités et les progrès de Lucia sont conservés localement sur cet appareil. '
-          'Les comptes parent et la synchronisation sécurisée seront ajoutés '
-          'après la mise en place du backend.',
+        title: const Text('Espace parent de Lucia'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('Petit bilan des apprentissages'),
+            const SizedBox(height: 14),
+            Text('Activités terminées : ${_completed.length} sur ${ActivityCatalog.activities.length}'),
+            const SizedBox(height: 8),
+            Text('Étoiles gagnées : $_stars ⭐'),
+            const SizedBox(height: 14),
+            const Text('Conseil : privilégiez des séances courtes de 10 à 15 minutes, avec des encouragements et des pauses.'),
+            const SizedBox(height: 10),
+            const Text('Les progrès restent enregistrés sur cet appareil. Aucun compte, serveur ou abonnement n’est requis.'),
+          ],
         ),
         actions: [
           TextButton(
