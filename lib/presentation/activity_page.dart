@@ -98,7 +98,7 @@ class _ActivityPageState extends State<ActivityPage> {
                 final color = reveal ? const Color(0xFFDDF3E4) : wrong ? const Color(0xFFFFE4E4) : Colors.white;
                 return AnimatedContainer(duration: const Duration(milliseconds: 250), decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(20), border: Border.all(color: reveal ? const Color(0xFF239653) : wrong ? Colors.red : const Color(0xFFDCE5DF), width: reveal || wrong ? 3 : 1)),
                   child: InkWell(borderRadius: BorderRadius.circular(20), onTap: _answered ? null : () => _answer(index), child: Padding(padding: const EdgeInsets.all(7), child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                    Expanded(child: LearningIllustration(name: _question.choiceIllustrations![index])),
+                    Expanded(child: LearningIllustration(name: _question.choiceIllustrations![index], height: 112)),
                     const SizedBox(height: 4),
                     Text(_question.choices[index], textAlign: TextAlign.center, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w900)),
                     if (reveal) const Icon(Icons.check_circle, color: Color(0xFF239653), size: 25),
