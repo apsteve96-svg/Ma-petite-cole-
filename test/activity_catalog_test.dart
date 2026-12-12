@@ -4,7 +4,7 @@ import 'package:ma_petite_ecole/presentation/learning_illustration.dart';
 
 void main() {
   group('ActivityCatalog', () {
-    test('activity identifiers are unique', () {
+    test('catalog contains the expanded learning programme', () {\n      expect(ActivityCatalog.activities.length, greaterThanOrEqualTo(21));\n      expect(ActivityCatalog.activities.fold<int>(0, (sum, activity) => sum + activity.questions.length), greaterThanOrEqualTo(63));\n      expect(ActivityCatalog.byId('story-garden-01')?.questions.every((question) => question.story != null), isTrue);\n    });\n    test('activity identifiers are unique', () {
       final ids = ActivityCatalog.activities.map((activity) => activity.id).toList();
       expect(ids.toSet().length, ids.length);
       expect(ids, isNotEmpty);
