@@ -16,6 +16,12 @@ Chaque ressource utilisée doit disposer des champs suivants :
 - compatibilité avec les autres licences du pack ;
 - preuve de la licence (page ou fichier conservé dans le dossier de conformité).
 
+## Référentiel pédagogique béninois
+
+Le « Programme d’activités d’éveil et approches pédagogiques à l’enseignement maternel » (édition révisée, septembre 2009) est utilisé comme référentiel de compétences et de démarche : bien-être/santé et environnement, développement moteur, préapprentissages cognitifs, activités d’éveil scientifique et technologique, expression plastique, émotions et interactions sociales. Le programme privilégie manipulation, exploration, expérimentation et jeu. Les activités de Ma Petite École sont des créations originales alignées sur ces objectifs, pas une reproduction des pages du programme.
+
+Source : https://www.infre-benin.org/repertoire-download.html?file=files%2FINFRE%2Fbiblio%2FProgramme+EM+revision+gado+corrig%C3%A9.pdf
+
 ## Ressources à examiner
 
 ### IFADEM / INFRE Bénin — Livret 2 Maternelle
