@@ -266,7 +266,7 @@ class _LearningHomePageState extends State<LearningHomePage> {
     } on FormatException catch (error) {
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(error.message)),
+        SnackBar(content: Text(error.message.toString())),
       );
     } catch (_) {
       if (!context.mounted) return;
