@@ -25,7 +25,19 @@ class _ActivityPageState extends State<ActivityPage> {
     super.dispose();
   }
 
-  Future<void> _speakQuestion() => _speech.speak(_question.prompt);
+  Future<void> _speakQuestion() async {
+    final spoken = await _speech.speak(_question.prompt);
+    if (!spoken && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'La voix française n’est pas disponible sur cet appareil. '
+            'Tu peux continuer avec les consignes affichées.',
+          ),
+        ),
+      );
+    }
+  }
   ActivityQuestion get _question => widget.activity.questions[_questionIndex];
   bool get _isLast => _questionIndex == widget.activity.questions.length - 1;
 
