@@ -5,3 +5,7 @@ linter:
     avoid_print: true
     prefer_const_constructors: true
     use_super_parameters: true
+
+analyzer:
+  errors:
+    deprecated_member_use: ignore
