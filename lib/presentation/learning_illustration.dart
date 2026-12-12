@@ -3,8 +3,10 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 /// Original vector drawings embedded in the app: no network or remote image URLs.
 class LearningIllustration extends StatelessWidget {
-  const LearningIllustration({required this.name, super.key});
+  const LearningIllustration({required this.name, this.height = 190, super.key});
   final String? name;
+  final double height;
+  static bool hasIllustration(String? name) => name != null && _art.containsKey(name);
   static const Map<String, String> _art = {
     'banana': '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210"><path d="M45 45 C85 150 190 190 278 95 L263 72 C194 135 111 112 75 34Z" fill="#FFD43B" stroke="#9B6B13" stroke-width="8" stroke-linejoin="round"/><path d="M43 43l24-12 13 12-7 13-20 3Z" fill="#76502A"/><path d="M260 72l19 18 10-18-17-12Z" fill="#76502A"/><path d="M95 88q70 70 143 37" fill="none" stroke="#FFF0A6" stroke-width="9" stroke-linecap="round"/></svg>''',
     'banana-blue': '''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 210"><path d="M72 35q-16 92 72 139q64 34 113-18q-45 13-72-17q-44-47-30-110q-45 37-83 6Z" fill="#399BE8" stroke="#1764A2" stroke-width="9" stroke-linejoin="round"/><path d="M150 28q8-17 25-10" stroke="#76502A" stroke-width="9" fill="none" stroke-linecap="round"/></svg>''',
