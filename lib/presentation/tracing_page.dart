@@ -95,7 +95,7 @@ class _TraceCanvasState extends State<_TraceCanvas> {
         final size = Size(constraints.maxWidth, 270);
         return GestureDetector(behavior: HitTestBehavior.opaque,
           onPanStart: (d) => _start(d, size), onPanUpdate: (d) => _update(d, size), onPanEnd: (d) => _end(d, size),
-          child: CustomPaint(size: size, painter: _TracePainter(pattern: widget.pattern, points: _points, finished: _finished)),
+          child: CustomPaint(size: size, painter: _TracePainter(pattern: widget.pattern, points: List<Offset>.of(_points), finished: _finished)),
         );
       })),
     );
