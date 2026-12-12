@@ -1,57 +1,32 @@
 # Architecture technique
 
-## Vue d'ensemble
+## Objectif
 
-L'application mobile est construite en Flutter. Le domaine métier est séparé de l'interface afin de permettre l'évolution des écrans et des services sans réécrire les activités.
+Ma Petite École est une application Flutter privée, destinée à un seul enfant et utilisable sans connexion Internet. Elle ne nécessite ni compte, ni serveur, ni abonnement.
 
 ## Couches mobiles
 
-- Présentation : écrans, navigation, composants accessibles et états UI.
-- Domaine : modèles, règles de progression, validation des réponses et cas d'usage.
-- Données : dépôts, cache local, synchronisation et adaptateurs réseau.
-- Services : audio, stockage local, journalisation et notifications parentales.
+- Présentation : accueil, catalogue d'activités, exercices et espace parent.
+- Domaine : modèles pédagogiques et règles de validation des réponses.
+- Données : dépôt local de progression avec SharedPreferences.
+- Services : synthèse vocale française fournie par le moteur Android disponible sur l'appareil.
 
-## Backend cible
+## Données conservées
 
-PostgreSQL avec API sécurisée et contrôle d'accès côté serveur. Supabase peut être retenu pour accélérer l'authentification, la base, le stockage et les fonctions serveur, après validation de la région d'hébergement, des coûts, des sauvegardes et des exigences de protection des données.
+- Identifiants des activités terminées.
+- Meilleur nombre d'étoiles obtenu par activité.
+- Aucun profil distant, compte utilisateur, identifiant publicitaire ou historique transmis à un serveur.
 
-## Modèle de données cible
+Les données restent dans le stockage privé de l'application. La désinstallation peut les supprimer ; une fonction d'export/import local sera ajoutée avant de considérer la sauvegarde comme complète.
 
-- guardians
-- learners (pseudonyme, tranche d'âge/niveau ; minimiser les données identifiantes)
-- institutions
-- classes
-- enrollments
-- learning_domains
-- skills
-- activities
-- activity_versions
-- questions
-- assets
-- attempts
-- progress_summaries
-- consent_records
-- audit_events
+## Fonctionnement hors ligne
 
-Les données d'identité des adultes doivent être séparées autant que possible des profils pédagogiques des enfants.
+Le catalogue d'activités est embarqué dans l'application. Les exercices, corrections et résultats fonctionnent sans réseau. La synthèse vocale dépend de la présence d'un moteur vocal français installé sur Android.
 
-## Hors connexion et synchronisation
+## Dépendances et coûts
 
-- Les packs de contenus publiés sont versionnés et téléchargés explicitement.
-- Les réponses et événements de progression sont enregistrés localement.
-- La synchronisation est idempotente et reprend après interruption.
-- Les conflits de progression sont résolus côté serveur avec des règles documentées.
-- Les données sensibles ne sont pas stockées dans des journaux applicatifs.
+Le projet utilise Flutter, shared_preferences et flutter_tts. Aucun backend, API payante, hébergement externe ou service de synchronisation n'est requis.
 
-## Sécurité
+## Qualité
 
-- Contrôle d'accès par rôle et par relation parent/enfant ou enseignant/classe.
-- Autorisation côté serveur ; ne jamais se fier uniquement à l'interface mobile.
-- Secrets uniquement dans les variables d'environnement ou un gestionnaire de secrets.
-- Chiffrement en transit ; protection du stockage local à évaluer selon les données conservées.
-- Sauvegardes vérifiées et procédure de restauration testée.
-- Journalisation limitée et sans contenu personnel inutile.
-
-## Évolutivité
-
-Commencer par un backend modulaire et une base PostgreSQL correctement indexée. Mesurer les usages avant d'introduire des microservices. Les médias lourds sont servis depuis un stockage objet/CDN avec formats optimisés.
+La CI GitHub vérifie l'analyse Dart, les tests automatisés et la compilation d'un APK Android debug. Une compilation CI ne remplace pas un essai sur le téléphone cible ; le rendu, le moteur vocal et les interactions tactiles doivent encore être vérifiés sur appareil réel.
