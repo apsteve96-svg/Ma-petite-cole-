@@ -1,32 +1,39 @@
-# Qualité, sécurité et protection des enfants
+# Qualité, sécurité et protection de Lucia
 
-## Tests requis
+## Périmètre
 
-- Tests unitaires des règles pédagogiques et de progression.
-- Tests de widgets pour les interactions principales.
-- Tests d'intégration de l'enregistrement local et de la synchronisation.
-- Tests de non-régression sur Android.
-- Vérification de l'accessibilité : taille des cibles, contraste, lisibilité et audio.
-- Tests sur appareil d'entrée/milieu de gamme et avec réseau instable.
+- Application privée utilisée à la maison pour une seule enfant.
+- Pas de compte, backend, synchronisation distante, publicité ou achat intégré.
+- Données de progression limitées aux identifiants d'activités terminées et aux étoiles.
+- Sauvegarde et restauration déclenchées manuellement par un adulte.
 
-## Protection des mineurs
+## Vérifications requises
 
-- Collecter le minimum de données nécessaire.
-- Prévoir une expérience enfant sans publicité comportementale.
-- Exiger une action adulte pour les fonctions de compte et les achats éventuels.
-- Ne pas exposer de profil enfant publiquement.
-- Définir une politique de conservation et de suppression.
-- Obtenir et conserver les consentements nécessaires avant traitement.
-- Faire vérifier la conformité au droit béninois et, si le service est accessible ailleurs, aux règles applicables dans ces territoires.
+- Analyse statique Dart sans avertissements bloquants.
+- Tests unitaires du catalogue et de la progression.
+- Tests de validation des sauvegardes JSON, y compris les données invalides.
+- Compilation Android automatisée par GitHub Actions.
+- Essais sur le téléphone cible : affichage, tailles tactiles, audio français, fonctionnement hors ligne et restauration réelle.
 
-## Publication
+## Protection des données
 
-Avant une version de production :
-1. revue de sécurité et des règles d'accès ;
-2. validation pédagogique des activités ;
-3. validation des licences et crédits ;
-4. tests de restauration des sauvegardes ;
-5. tests hors ligne et reprise de synchronisation ;
-6. vérification des permissions Android ;
-7. génération et signature contrôlée de l'APK/AAB ;
-8. procédure de support et de signalement.
+- Aucun renseignement personnel supplémentaire sur l'enfant n'est nécessaire.
+- Aucune donnée de progression n'est envoyée à un serveur.
+- Le presse-papiers ne reçoit une sauvegarde qu'après action explicite de l'adulte.
+- La restauration remplace la progression locale après confirmation.
+- Les sauvegardes exportées peuvent contenir les progrès de l'enfant : les conserver dans un emplacement privé et ne pas les publier.
+
+## Limites connues
+
+- La désinstallation peut effacer les données locales si aucune sauvegarde n'a été conservée.
+- La synthèse vocale dépend du moteur Android et de la voix française installée.
+- Les validations CI ne prouvent pas le bon fonctionnement sur le téléphone physique ; un essai sur l'appareil reste indispensable.
+
+## Livraison
+
+Avant de déclarer l'application prête à l'usage quotidien :
+1. obtenir une CI verte sur le dernier commit ;
+2. installer l'APK sur le téléphone cible ;
+3. vérifier plusieurs activités avec l'enfant ;
+4. tester une exportation puis une restauration ;
+5. vérifier le comportement hors ligne et la synthèse vocale.
