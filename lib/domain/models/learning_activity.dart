@@ -1,6 +1,5 @@
 class ActivityQuestion {
-  const ActivityQuestion({required this.prompt, required this.choices, required this.correctIndex, this.explanation})
-      : assert(correctIndex >= 0 && correctIndex < choices.length);
+  const ActivityQuestion({required this.prompt, required this.choices, required this.correctIndex, this.explanation});
   final String prompt;
   final List<String> choices;
   final int correctIndex;
