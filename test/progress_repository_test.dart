@@ -33,5 +33,53 @@ void main() {
         throwsArgumentError,
       );
     });
+
+    test('exports and restores progress without losing best stars', () async {
+      final repository = ProgressRepository();
+      await repository.saveResult(activityId: 'colors-01', stars: 3);
+      await repository.saveResult(activityId: 'counting-01', stars: 2);
+      final backup = await repository.exportBackup();
+
+      SharedPreferences.setMockInitialValues({});
+      final restored = ProgressRepository();
+      await restored.importBackup(backup);
+
+      expect(
+        await restored.completedActivityIds(),
+        {'colors-01', 'counting-01'},
+      );
+      expect(await restored.totalStars(), 5);
+    });
+
+    test('rejects an invalid backup without changing existing progress', () async {
+      final repository = ProgressRepository();
+      await repository.saveResult(activityId: 'colors-01', stars: 2);
+
+      expect(
+        () => repository.importBackup('{"format":"wrong","version":1}'),
+        throwsFormatException,
+      );
+
+      expect(await repository.completedActivityIds(), {'colors-01'});
+      expect(await repository.totalStars(), 2);
+    });
+
+    test('rejects star values outside the supported range', () async {
+      final repository = ProgressRepository();
+      const invalidBackup = '''
+        {
+          "format": "ma-petite-ecole-progress",
+          "version": 1,
+          "completedActivityIds": ["colors-01"],
+          "starsByActivity": {"colors-01": 9}
+        }
+      ''';
+
+      expect(
+        () => repository.importBackup(invalidBackup),
+        throwsFormatException,
+      );
+      expect(await repository.completedActivityIds(), isEmpty);
+    });
   });
 }
