@@ -1,11 +1,12 @@
 class ActivityQuestion {
-  const ActivityQuestion({required this.prompt, required this.choices, required this.correctIndex, this.explanation, this.illustration, this.choiceIllustrations});
+  const ActivityQuestion({required this.prompt, required this.choices, required this.correctIndex, this.explanation, this.illustration, this.choiceIllustrations, this.story});
   final String prompt;
   final List<String> choices;
   final int correctIndex;
   final String? explanation;
   final String? illustration;
   final List<String>? choiceIllustrations;
+  final String? story;
 }
 
 class LearningActivity {
