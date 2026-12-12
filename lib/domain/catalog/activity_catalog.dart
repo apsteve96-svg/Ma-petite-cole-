@@ -9,8 +9,8 @@ class ActivityCatalog {
       ActivityQuestion(prompt:'Quelle couleur paraît le ciel par beau temps ?', illustration:'sky', choices:['Orange','Bleu','Marron'], correctIndex:1, choiceIllustrations:['color-orange','color-blue','color-brown'], explanation:'Quand il fait beau, le ciel paraît souvent bleu.'),
     ]),
     LearningActivity(id:'counting-01', title:'Je compte les objets', subtitle:'Compter de 1 à 5', domain:'Mathématiques', emoji:'🔢', colorValue:0xFFFFEEDB, questions:[
-      ActivityQuestion(prompt:'Combien de mangues vois-tu ?', illustration:'mango', choices:['1','2','3'], correctIndex:1, choiceIllustrations:['count-one','count-two','count-three'], explanation:'Comptons ensemble : une mangue, deux mangues. Il y en a deux !'),
-      ActivityQuestion(prompt:'Combien de poissons vois-tu ?', illustration:'fish', choices:['2','3','4'], correctIndex:1, choiceIllustrations:['count-two','count-three','count-four'], explanation:'Un, deux, trois ! Il y a trois poissons.'),
+      ActivityQuestion(prompt:'Combien de mangues vois-tu ?', illustration:'mango-pair', choices:['1','2','3'], correctIndex:1, choiceIllustrations:['count-one','count-two','count-three'], explanation:'Comptons ensemble : une mangue, deux mangues. Il y en a deux !'),
+      ActivityQuestion(prompt:'Combien de poissons vois-tu ?', illustration:'fish-trio', choices:['2','3','4'], correctIndex:1, choiceIllustrations:['count-two','count-three','count-four'], explanation:'Un, deux, trois ! Il y a trois poissons.'),
       ActivityQuestion(prompt:'Deux doigts et un doigt font combien ?', illustration:'hands', choices:['2','3','4'], correctIndex:1, choiceIllustrations:['count-two','count-three','count-four']),
     ]),
     LearningActivity(id:'shapes-01', title:'Les formes', subtitle:'Observer et reconnaître', domain:'Mathématiques', emoji:'🔺', colorValue:0xFFE7F2FF, questions:[
@@ -35,8 +35,8 @@ class ActivityCatalog {
     ]),
     LearningActivity(id:'numbers-02', title:'Les nombres jusqu’à 10', subtitle:'Compter et comparer', domain:'Mathématiques', emoji:'🔟', colorValue:0xFFFFF0D9, questions:[
       ActivityQuestion(prompt:'Combien font 4 doigts et 1 doigt ?', illustration:'hands', choices:['4','5','6'], correctIndex:1, choiceIllustrations:['count-four','count-five','count-six']),
-      ActivityQuestion(prompt:'Quel nombre vient après 6 ?', illustration:'number', choices:['5','7','9'], correctIndex:1, choiceIllustrations:['digit-five','digit-seven','digit-nine']),
-      ActivityQuestion(prompt:'Quel groupe contient le plus de fruits ? 🍎🍎🍎 ou 🍎🍎', illustration:'apple', choices:['Le premier groupe','Le deuxième groupe','Ils sont égaux'], correctIndex:0, choiceIllustrations:['fruit-group-three','fruit-group-two','fruit-group-equal']),
+      ActivityQuestion(prompt:'Quel nombre vient après 6 ?', illustration:'number-after-six', choices:['5','7','9'], correctIndex:1, choiceIllustrations:['digit-five','digit-seven','digit-nine']),
+      ActivityQuestion(prompt:'Quel groupe contient le plus de fruits ? 🍎🍎🍎 ou 🍎🍎', illustration:'fruit-group-three', choices:['Le premier groupe','Le deuxième groupe','Ils sont égaux'], correctIndex:0, choiceIllustrations:['fruit-group-three','fruit-group-two','fruit-group-equal']),
     ]),
     LearningActivity(id:'alphabet-02', title:'Je découvre l’alphabet', subtitle:'Reconnaître les lettres', domain:'Langage', emoji:'🔠', colorValue:0xFFE8E8FF, questions:[
       ActivityQuestion(prompt:'Quelle lettre commence le mot « Lune » ?', illustration:'letter-l', choices:['L','M','S'], correctIndex:0, choiceIllustrations:['letter-l','letter-m','letter-s']),
@@ -50,13 +50,13 @@ class ActivityCatalog {
     ]),
     LearningActivity(id:'fruits-01', title:'Les fruits et les aliments', subtitle:'Reconnaître ce que l’on mange', domain:'Découverte du monde', emoji:'🍉', colorValue:0xFFE6F5E7, questions:[
       ActivityQuestion(prompt:'Lequel est un fruit ?', illustration:'mango', choices:['La mangue','La chaise','Le cahier'], correctIndex:0, choiceIllustrations:['mango','chair','book']),
-      ActivityQuestion(prompt:'Quel aliment est souvent orange ?', illustration:'carrot', choices:['La carotte','Le lait','Le pain'], correctIndex:0, choiceIllustrations:['carrot','water','bread']),
+      ActivityQuestion(prompt:'Quel aliment est souvent orange ?', illustration:'carrot', choices:['La carotte','Le lait','Le pain'], correctIndex:0, choiceIllustrations:['carrot','milk','bread']),
       ActivityQuestion(prompt:'Que faut-il faire avant de manger un fruit ?', illustration:'apple', choices:['Le laver','Le jeter par terre','Le cacher'], correctIndex:0, choiceIllustrations:['water','ground','covered-fruit']),
     ]),
     LearningActivity(id:'patterns-01', title:'Je continue les suites', subtitle:'Observer et trouver ce qui vient après', domain:'Logique', emoji:'🧩', colorValue:0xFFE5F1FF, questions:[
       ActivityQuestion(prompt:'🔴 🔵 🔴 🔵 … Quelle couleur vient ensuite ?', illustration:'pattern', choices:['Rouge','Vert','Jaune'], correctIndex:0, choiceIllustrations:['color-red','color-green','color-yellow']),
       ActivityQuestion(prompt:'🐱 🐶 🐱 🐶 … Quel animal vient ensuite ?', illustration:'cat', choices:['Chat','Poisson','Oiseau'], correctIndex:0, choiceIllustrations:['cat','fish','bird']),
-      ActivityQuestion(prompt:'1, 2, 1, 2, … Quel nombre vient ensuite ?', illustration:'number', choices:['1','3','4'], correctIndex:0, choiceIllustrations:['digit-one','digit-three','digit-four']),
+      ActivityQuestion(prompt:'1, 2, 1, 2, … Quel nombre vient ensuite ?', illustration:'number-sequence-1212', choices:['1','3','4'], correctIndex:0, choiceIllustrations:['digit-one','digit-three','digit-four']),
     ]),
     LearningActivity(id:'hygiene-02', title:'Je prends soin de moi', subtitle:'Les habitudes du quotidien', domain:'Vie quotidienne', emoji:'🪥', colorValue:0xFFFFE9E0, questions:[
       ActivityQuestion(prompt:'Quand faut-il se brosser les dents ?', illustration:'toothbrush', choices:['Le matin et le soir','Une fois par semaine','Jamais'], correctIndex:0, choiceIllustrations:['sunrise','calendar','never-sign']),
@@ -74,7 +74,7 @@ class ActivityCatalog {
       ActivityQuestion(prompt:'Dans quoi peut-on voyager sur la route avec sa famille ?', illustration:'vehicle-car', choices:['Une voiture','Un avion','Un bateau'], correctIndex:0, choiceIllustrations:['vehicle-car','airplane','boat'], explanation:'La voiture roule sur la route. En voiture, on attache sa ceinture !'),
     ]),
     LearningActivity(id:'weather-01', title:'Le temps qu’il fait', subtitle:'Observer le soleil, les nuages et la pluie', domain:'Découverte du monde', emoji:'🌦️', colorValue:0xFFFFF0D9, questions:[
-      ActivityQuestion(prompt:'Que voit-on dans le ciel quand il fait beau ?', illustration:'sun', choices:['Le soleil','La pluie','La nuit'], correctIndex:0, choiceIllustrations:['sun','weather-rain','weather-cloud'], explanation:'Le soleil éclaire et réchauffe la journée.'),
+      ActivityQuestion(prompt:'Que voit-on dans le ciel quand il fait beau ?', illustration:'sun', choices:['Le soleil','La pluie','La nuit'], correctIndex:0, choiceIllustrations:['sun','weather-rain','night-sky'], explanation:'Le soleil éclaire et réchauffe la journée.'),
       ActivityQuestion(prompt:'Que peut-on utiliser quand il pleut ?', illustration:'weather-rain', choices:['Un parapluie','Des lunettes de soleil','Un éventail'], correctIndex:0, explanation:'Le parapluie nous aide à rester au sec sous la pluie.', choiceIllustrations:['umbrella','sunglasses','fan']),
       ActivityQuestion(prompt:'Quel dessin montre un nuage ?', illustration:'weather-cloud', choices:['Le nuage','La voiture','La maison'], correctIndex:0, choiceIllustrations:['weather-cloud','vehicle-car','house'], explanation:'Le nuage flotte dans le ciel.'),
     ]),
