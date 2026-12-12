@@ -1,15 +1,9 @@
 import 'package:flutter/material.dart';
 
-import 'core/backend/supabase_bootstrap.dart';
 import 'presentation/home_page.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-
-  if (SupabaseBootstrap.isConfigured) {
-    await SupabaseBootstrap.initialize();
-  }
-
   runApp(const MaPetiteEcoleApp());
 }
 
@@ -20,7 +14,7 @@ class MaPetiteEcoleApp extends StatelessWidget {
   Widget build(BuildContext context) {
     const seed = Color(0xFF287C72);
     return MaterialApp(
-      title: 'Ma Petite École',
+      title: 'Ma Petite École — Lucia',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
