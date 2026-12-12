@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../data/progress_repository.dart';
 import '../domain/catalog/activity_catalog.dart';
@@ -203,6 +204,78 @@ class _LearningHomePageState extends State<LearningHomePage> {
     );
   }
 
+  Future<void> _exportBackup(BuildContext context) async {
+    final backup = await _repository.exportBackup();
+    await Clipboard.setData(ClipboardData(text: backup));
+    if (!context.mounted) return;
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Sauvegarde copiée'),
+        content: const Text(
+          'Une copie de la progression de Lucia est dans le presse-papiers. '
+          'Collez-la dans un fichier texte sûr ou conservez-la dans un endroit '
+          'privé. Elle ne quitte pas cet appareil sans votre action.',
+        ),
+        actions: [
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Compris'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _restoreBackup(BuildContext context) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Restaurer une sauvegarde ?'),
+        content: const Text(
+          'La progression actuelle sera remplacée par celle du texte JSON '
+          'présent dans le presse-papiers. Exportez d’abord la progression '
+          'actuelle si vous souhaitez la conserver.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Annuler'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: const Text('Restaurer'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+
+    try {
+      final data = await Clipboard.getData(Clipboard.kTextPlain);
+      final backup = data?.text;
+      if (backup == null || backup.trim().isEmpty) {
+        throw const FormatException('Le presse-papiers est vide.');
+      }
+      await _repository.importBackup(backup);
+      await _loadProgress();
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Progression restaurée avec succès.')),
+      );
+    } on FormatException catch (error) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(error.message)),
+      );
+    } catch (_) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Impossible de restaurer cette sauvegarde.')),
+      );
+    }
+  }
+
   void _parentNotice(BuildContext context) {
     showDialog<void>(
       context: context,
@@ -224,6 +297,20 @@ class _LearningHomePageState extends State<LearningHomePage> {
           ],
         ),
         actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.pop(context);
+              _restoreBackup(context);
+            },
+            child: const Text('Restaurer'),
+          ),
+          TextButton(
+            onPressed: () {
+              Navigator.pop(context);
+              _exportBackup(context);
+            },
+            child: const Text('Exporter'),
+          ),
           TextButton(
             onPressed: () => Navigator.pop(context),
             child: const Text('Fermer'),
