@@ -317,6 +317,33 @@ class _LearningHomePageState extends State<LearningHomePage> {
     }
   }
 
+  void _showSources(BuildContext context) {
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Sources pédagogiques et crédits'),
+        content: const SingleChildScrollView(child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text('IFADEM / INFRE Bénin — Livret 2 Maternelle, 2e édition, 2023. Contenus pédagogiques sous licence CC BY-SA 4.0. Les ateliers et les exercices de graphisme de l’application sont des adaptations et créations originales.'),
+            SizedBox(height: 12),
+            SelectableText('https://www.infre-benin.org/repertoire-download.html'),
+            SizedBox(height: 12),
+            Text('Ministère des Enseignements Maternel et Primaire — Cahier d’activités Maternelle 2 : prélecture, graphisme, pré-mathématique (2018). Référence pédagogique consultée ; les pages et illustrations ne sont pas reproduites.'),
+            SizedBox(height: 12),
+            SelectableText('https://bibliographie.bnb.bj/resources/book_details/7459/'),
+            SizedBox(height: 12),
+            Text('Papilumo — Moyenne section. Utilisé comme repère de compétences ; les fiches, textes et illustrations du site ne sont pas copiés dans l’application.'),
+            SizedBox(height: 12),
+            SelectableText('https://papilumo.com/niveaux/moyenne-section/'),
+          ],
+        )),
+        actions: [TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('Fermer'))],
+      ),
+    );
+  }
+
   void _parentNotice(BuildContext context) {
     showDialog<void>(
       context: context,
@@ -344,6 +371,13 @@ class _LearningHomePageState extends State<LearningHomePage> {
               _restoreBackup(context);
             },
             child: const Text('Restaurer'),
+          ),
+          TextButton(
+            onPressed: () {
+              Navigator.pop(context);
+              _showSources(context);
+            },
+            child: const Text('Sources'),
           ),
           TextButton(
             onPressed: () {
