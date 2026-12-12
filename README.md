@@ -46,3 +46,14 @@ La CI GitHub exécute l'analyse, les tests et la compilation d'un APK debug. Une
 - Aucun identifiant, mot de passe ou secret à ajouter au dépôt.
 - La désinstallation de l'application peut supprimer les progrès locaux : conservez une sauvegarde.
 - Les activités doivent être accompagnées par un adulte et adaptées au rythme de l'enfant.
+
+## Illustrations, audio et graphisme
+
+- Les 36 questions du catalogue disposent d'illustrations vectorielles originales embarquées dans l'application ; elles s'affichent sans connexion et ne dépendent pas d'images distantes.
+- Les consignes sont lues automatiquement à l'ouverture de chaque question. La voix encourage Lucia après chaque réponse et annonce la fin de l'activité. La disponibilité de la voix française dépend du moteur de synthèse vocale Android installé.
+- L'atelier « Je trace avec mon doigt » propose des lignes verticales, horizontales et obliques, vagues, zigzags, ronds, ponts, la lettre A et le chiffre 1.
+- Les crédits et précisions de licence sont accessibles depuis l'espace parent.
+
+## Références pédagogiques et droits
+
+Le contenu est aligné sur les compétences de Maternelle 2 du programme béninois. Le Livret 2 IFADEM Maternelle (2e édition, 2023) est publié sous CC BY-SA 4.0 ; les adaptations doivent conserver l'attribution et la même licence. Les exercices de graphisme de l'application sont des créations originales inspirées de ses ateliers. Les fiches Papilumo et les pages du cahier MEMP ne sont pas reproduites sans autorisation ou licence de redistribution établie.
