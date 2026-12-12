@@ -7,6 +7,7 @@ class SpeechService {
 
   Future<void> _configure() async {
     await _tts.setLanguage('fr-FR');
+    await _tts.awaitSpeakCompletion(true);
     await _tts.setSpeechRate(0.42);
     await _tts.setPitch(1.05);
     await _tts.setVolume(1.0);
